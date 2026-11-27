@@ -654,16 +654,16 @@ p.dev-history {
 /* ____________________________________________________________ */
 
 
-/* DEBUT DE LA LIGHTBOX */
+/* DEBUT DE LA popup */
 
-.lightbox {
+.popup {
     display: none; /* Cache l'image agrandie tant qu'elle n'est pas sélectionnée. */
 }
 
-.lightbox:target {
-    position: fixed; /* Affiche la lightbox par-dessus la page. */
+.popup:target {
+    position: fixed; /* Affiche la popup par-dessus la page. */
     inset: 0; /* Étend le fond sur toute la fenêtre. */
-    z-index: 1000; /* Place la lightbox au-dessus du reste du contenu. */
+    z-index: 1000; /* Place la popup au-dessus du reste du contenu. */
     display: flex; /* Centre l'image dans la fenêtre. */
     align-items: center; /* Centre l'image verticalement. */
     justify-content: center; /* Centre l'image horizontalement. */
@@ -671,12 +671,12 @@ p.dev-history {
     background: rgba(0, 0, 0, 0.85); /* Assombrit la page derrière l'image. */
 }
 
-.lightbox_fond {
+.popup_fond {
     position: absolute; /* Place le lien de fermeture sous l'image. */
     inset: 0; /* Rend toute la zone autour de l'image cliquable pour fermer. */
 }
 
-.lightbox img {
+.popup img {
     position: relative; /* Permet de placer l'image devant le fond cliquable. */
     z-index: 1; /* Garde l'image au-dessus du lien de fermeture du fond. */
     width: auto; /* Conserve la largeur naturelle de l'image. */
@@ -685,7 +685,7 @@ p.dev-history {
     object-fit: contain; /* Affiche l'image entière sans la déformer. */
 }
 
-.lightbox_fermer {
+.popup_fermer {
     position: absolute; /* Place la croix indépendamment de l'image. */
     top: 1rem; /* Positionne la croix près du bord supérieur. */
     right: 1.5rem; /* Positionne la croix près du bord droit. */
@@ -695,7 +695,7 @@ p.dev-history {
     text-decoration: none; /* Retire le soulignement du lien. */
 }
 
-/* FIN DE LA LIGHTBOX */
+/* FIN DE LA popup */
 
 /* FIN DE LA PAGE RÈGLES */
 
@@ -902,6 +902,19 @@ p.dev-history {
 .current-driver-card figcaption {
     margin-top: 0.75rem; /* Sépare le nom du pilote de sa photo. */
     font-weight: bold; /* Met en évidence le nom du pilote. */
+}
+
+.current-driver-wikipedia {
+    display: block; /* Place le lien sur sa propre ligne sous le nom. */
+    margin-top: 0.35rem; /* Sépare le lien du nom du pilote. */
+    color: #ff5252; /* Utilise la couleur rouge du thème pour le lien. */
+    font-size: 0.9rem; /* Rend le lien discret sous le nom. */
+    font-weight: normal; /* Distingue le lien du nom en gras. */
+}
+
+.current-driver-wikipedia:hover,
+.current-driver-wikipedia:focus-visible {
+    color: #ffffff; /* Rend le lien bien visible au survol ou au clavier. */
 }
 
 /* FIN DE LA SECTION PALMARÈS */
