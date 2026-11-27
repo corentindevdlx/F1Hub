@@ -116,6 +116,8 @@ strong {
     color: #a50000; /* Met en évidence les mots importants de l'introduction. */
 }
 
+
+
 /* FIN DU DIVERS */
 
 /* ___________________________________________________________ */
@@ -187,6 +189,19 @@ header a {
 
 header nav a[aria-current="page"] {
     background-color: rgba(253, 0, 0, 0.4); /* Signale la page actuellement ouverte. */
+}
+
+header img.Logo {
+    position: absolute;
+    z-index: 100;
+    top: 1.25rem;
+    left: 1.25rem;
+    display: block;
+    width: 75px;
+    height: 75px;
+    max-height: none;
+    border-radius: 8px;
+    object-fit: cover;
 }
 
 /* DEBUT DE LA BARRE DE RECHERCHE GOOGLE */
