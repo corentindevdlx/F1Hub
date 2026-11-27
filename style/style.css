@@ -532,7 +532,7 @@ p.dev-history {
     border: 1px solid #fd0000; /* Sépare visuellement les cellules avec une bordure rouge. */
     text-align: center; /* Centre le texte dans les cellules. */
     vertical-align: top; /* Aligne le contenu en haut des cellules. */
-    font-size: 1.3rem;
+    font-size: 1.15rem;
 } 
 
 .keyTerms-table thead th { /* Cible les en-têtes de colonnes. */
