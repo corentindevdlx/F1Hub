@@ -9,141 +9,9 @@ body {
     border-radius: 10px; /* Arrondit les coins du cadre principal. */
 }
 
-/* ______________________________________________________ */
-
-/* DEBUT DE L'EN-TETE */
-
-header {
-    position: relative; /* Sert de repère aux éléments superposés dans l'en-tête. */
-}
-
-header img {
-    display: block; /* Supprime l'espace de ligne sous l'image. */
-    width: 100%; /* Étire l'image sur la largeur de l'en-tête. */
-    height: auto; /* Conserve les proportions de l'image. */
-    max-height: 600px; /* Limite la hauteur de la bannière. */
-    border-radius: 6px; /* Aligne les coins sur ceux du cadre. */
-    filter: brightness(0.5); /* Assombrit l'image pour rendre les textes lisibles. */
-}
-
-header h1 {
-    position: absolute; /* Superpose le titre à la bannière. */
-    top: 1.5rem; /* Place le titre près du bord supérieur. */
-    left: 50%; /* Positionne son point de départ au centre. */
-    transform: translateX(-50%); /* Centre le titre quelle que soit sa largeur. */
-    color: #ffffff; /* Contraste le titre avec la bannière assombrie. */
-    text-shadow: 0 1px 4px #000000; /* Renforce sa lisibilité sur l'image. */
-    font-size: 3rem; /* Donne au titre une forte hiérarchie visuelle. */
-    font-weight: bold; /* Met en évidence le titre principal, en le mettant en gras. */
-    font-style: italic; /* Met le texte en italique. */
-}
-
-header nav {
-    position: absolute; /* Superpose la navigation à la bannière. */
-    bottom: 3rem; /* Place les liens près du bas de l'en-tête. */
-    left: 50%; /* Aligne le point de départ au centre. */
-    transform: translateX(-50%); /* Centre la navigation horizontalement. */
-    color: #ffffff; /* Rend les liens visibles sur l'image assombrie. */
-}
-
-header ul {
-    display: flex; /* Aligne les liens sur une même ligne. */
-    justify-content: center; /* Centre le groupe de liens. */
-    gap: 3rem; /* Sépare les entrées de navigation. */
-    margin: 0; /* Retire la marge native de la liste. */
-    padding: 0; /* Retire son retrait natif. */
-    list-style: none; /* Masque les puces de la liste de liens. */
-    font-size: 1.6rem; /* Rend les liens faciles à repérer. */
-}
-
-header li {
-    transition: transform 0.2s ease; /* Adoucit l'animation au survol. */
-}
-
-header li:hover {
-    transform: scale(1.3); /* Agrandit le lien survolé. */
-}
-
-header a {
-    color: inherit; /* Reprend la couleur définie sur la navigation. */
-    text-decoration: none; /* Retire le soulignement par défaut des liens. */
-}
-
-.BtnA, .BtnR, .BtnH, .BtnP {
-    border: 2px solid white; /* Délimite chaque bouton de navigation. */
-    padding: 0.5rem; /* Agrandit la zone visuelle et cliquable. */
-}
-
-header nav a[aria-current="page"] {
-    background-color: rgba(253, 0, 0, 0.4); /* Signale la page actuellement ouverte. */
-}
-
-/* FIN DE L'EN-TETE */
-
 /* ___________________________________________________________ */
 
-/* DEBUT DE LA BARRE DE RECHERCHE GOOGLE */
-
-.google-search { /* Style la barre de recherche Google externe. */
-    position: absolute; /* Positionne la barre par rapport à l'en-tête. */
-    top: 20rem; /* Place la barre un peu sous le milieu de l'en-tête. */
-    left: 50%; /* Aligne le bord gauche au centre horizontal. */
-    z-index: 1; /* Place la barre au-dessus de l'image d'en-tête. */
-    box-sizing: border-box; /* Inclut bordures et marges internes dans la largeur. */
-    width: min(34rem, calc(100% - 2rem)); /* Limite la largeur et l'adapte aux petits écrans. */
-    padding: 0.35rem; /* Crée un espace entre les deux bordures. */
-    transform: translate(-50%, -50%); /* Centre précisément la barre sur sa position. */
-    border: 2px solid white; /* Ajoute la bordure extérieure blanche et continue. */
-    border-radius: 999px; /* Arrondit fortement les coins de la barre. */
-    background-color: rgba(19, 19, 19, 0.30); /* Ajoute un fond sombre semi-transparent. */
-} 
-
-.google-search-bar { /* Style le conteneur intérieur de la barre. */
-    display: flex; /* Place le champ et le bouton sur une même ligne. */
-    align-items: center; /* Centre le champ et le bouton verticalement. */
-    gap: 0.5rem; /* Ajoute un espace entre le champ et le bouton. */
-    padding: 0.4rem; /* Crée de l'espace autour du contenu intérieur. */
-    border: 2px dotted red; /* Ajoute la bordure intérieure blanche en pointillés. */
-    border-radius: 999px; /* Arrondit la bordure intérieure. */
-} 
-
-.google-search input { /* Style le champ où l'utilisateur saisit sa recherche. */
-    flex: 1; /* Utilise tout l'espace disponible dans la barre. */
-    min-width: 0; /* Autorise le champ à rétrécir sur les petits écrans. */
-    padding: 0.7rem; /* Ajoute de l'espace vertical dans le champ. */
-    border: 0; /* Retire la bordure par défaut du champ. */
-    outline: 0; /* Retire le contour par défaut, remplacé par le focus visible plus bas. */
-    background: transparent; /* Laisse apparaître le fond de la barre. */
-    color: #ffffff; /* Affiche le texte saisi en blanc. */
-    align-items: center; /* Sans effet ici : le champ n'est pas un conteneur flex ou grille. */
-}
-
-
-.google-search input::placeholder { /* Style le texte indicatif du champ. */
-    color: white; /* Affiche le texte indicatif en blanc. */
-    font-size: 0.9rem; /* Agrandit le texte indicatif. */
-    font-style: italic; /* Italique le texte indicatif. */
-} 
-
-.google-search button { /* Style le bouton avec l'emoji loupe. */
-    display: grid; /* Utilise une grille pour centrer l'emoji. */
-    flex: 0 0 auto; /* Empêche le bouton de rétrécir. */
-    width: 3rem; /* Définit la largeur du bouton. */
-    height: 3rem; /* Définit la hauteur du bouton. */
-    place-items: center; /* Centre l'emoji horizontalement et verticalement. */
-    border: 0; /* Retire la bordure par défaut du bouton. */
-    background: transparent; /* Laisse apparaître le fond du conteneur. */
-    cursor: pointer; /* Affiche le curseur de clic au survol. */
-    font-size: 1.3rem; /* Agrandit l'emoji pour qu'il soit bien visible. */
-} 
-
-.google-search button:hover { /* Change l'apparence du bouton au survol. */
-    transform: scale(1.4); /* Agrandit le bouton pour signaler le survol. */
-}
-
-/* FIN DE LA BARRE DE RECHERCHE GOOGLE */
-
-/* ___________________________________________________________________ */
+/* ___________________________________________________________ */
 
 /* DEBUT DIVERS */
 
@@ -152,31 +20,6 @@ h2 {
     text-align: center; /* Centre le texte des titres de section. */
     color: white; /* Maintient le contraste sur les fonds sombres. */
     text-decoration: underline; /* Distingue visuellement les titres. */
-}
-
-p.intro {
-    padding: 3% 10%; /* Limite la largeur du texte et crée de l'espace autour. */
-    text-align: center; /* Centre le paragraphe d'introduction. */
-    font-size: 1.3rem; /* Améliore le confort de lecture du texte d'ouverture. */
-    color: #ffffff; /* Assure le contraste avec le fond. */
-}
-
-p.intro-histoire {
-    margin: 2rem 7rem; /* Sépare et resserre le texte d'introduction historique. */
-    padding: 1rem; /* Évite que le texte touche les bords de son bloc. */
-    border-radius: 20px; /* Arrondit le bloc d'introduction. */
-    text-align: center; /* Centre le texte historique. */
-    font-size: 1.3rem; /* Améliore sa lisibilité. */
-    background-color: #292929; /* Détache le bloc du fond de page. */
-    color: #ffffff; /* Assure le contraste du texte. */
-}
-
-p.dev-history {
-    padding: 0; /* Retire l'espacement interne inutile dans la cellule. */
-    margin: 0; /* Aligne le récit sur le bord de sa cellule. */
-    text-align: left; /* Facilite la lecture du récit long. */
-    font-size: 1.3rem; /* Maintient une taille lisible. */
-    color: #ffffff; /* Contraste le texte sur le fond sombre. */
 }
 
 footer {
@@ -275,7 +118,170 @@ strong {
 
 /* FIN DU DIVERS */
 
-/* ____________________________________________________________ */
+/* ___________________________________________________________ */
+
+/* ______________________________________________________ */
+
+/* DEBUT DE L'EN-TETE */
+
+header {
+    position: relative; /* Sert de repère aux éléments superposés dans l'en-tête. */
+}
+
+header img {
+    display: block; /* Supprime l'espace de ligne sous l'image. */
+    width: 100%; /* Étire l'image sur la largeur de l'en-tête. */
+    height: auto; /* Conserve les proportions de l'image. */
+    max-height: 600px; /* Limite la hauteur de la bannière. */
+    border-radius: 6px; /* Aligne les coins sur ceux du cadre. */
+    filter: brightness(0.5); /* Assombrit l'image pour rendre les textes lisibles. */
+}
+
+header h1 {
+    position: absolute; /* Superpose le titre à la bannière. */
+    top: 1.5rem; /* Place le titre près du bord supérieur. */
+    left: 50%; /* Positionne son point de départ au centre. */
+    transform: translateX(-50%); /* Centre le titre quelle que soit sa largeur. */
+    color: #ffffff; /* Contraste le titre avec la bannière assombrie. */
+    text-shadow: 0 1px 4px #000000; /* Renforce sa lisibilité sur l'image. */
+    font-size: 3rem; /* Donne au titre une forte hiérarchie visuelle. */
+    font-weight: bold; /* Met en évidence le titre principal, en le mettant en gras. */
+    font-style: italic; /* Met le texte en italique. */
+}
+
+header nav {
+    position: absolute; /* Superpose la navigation à la bannière. */
+    bottom: 3rem; /* Place les liens près du bas de l'en-tête. */
+    left: 50%; /* Aligne le point de départ au centre. */
+    transform: translateX(-50%); /* Centre la navigation horizontalement. */
+    color: #ffffff; /* Rend les liens visibles sur l'image assombrie. */
+}
+
+header ul {
+    display: flex; /* Aligne les liens sur une même ligne. */
+    justify-content: center; /* Centre le groupe de liens. */
+    gap: 3rem; /* Sépare les entrées de navigation. */
+    margin: 0; /* Retire la marge native de la liste. */
+    padding: 0; /* Retire son retrait natif. */
+    list-style: none; /* Masque les puces de la liste de liens. */
+    font-size: 1.6rem; /* Rend les liens faciles à repérer. */
+}
+
+header li {
+    transition: transform 0.2s ease; /* Adoucit l'animation au survol. */
+}
+
+header li:hover {
+    transform: scale(1.3); /* Agrandit le lien survolé. */
+}
+
+header a {
+    color: inherit; /* Reprend la couleur définie sur la navigation. */
+    text-decoration: none; /* Retire le soulignement par défaut des liens. */
+}
+
+.BtnA, .BtnR, .BtnP {
+    border: 2px solid white; /* Délimite chaque bouton de navigation. */
+    padding: 0.5rem; /* Agrandit la zone visuelle et cliquable. */
+}
+
+header nav a[aria-current="page"] {
+    background-color: rgba(253, 0, 0, 0.4); /* Signale la page actuellement ouverte. */
+}
+
+/* DEBUT DE LA BARRE DE RECHERCHE GOOGLE */
+
+.google-search { /* Style la barre de recherche Google externe. */
+    position: absolute; /* Positionne la barre par rapport à l'en-tête. */
+    top: 20rem; /* Place la barre un peu sous le milieu de l'en-tête. */
+    left: 50%; /* Aligne le bord gauche au centre horizontal. */
+    z-index: 1; /* Place la barre au-dessus de l'image d'en-tête. */
+    box-sizing: border-box; /* Inclut bordures et marges internes dans la largeur. */
+    width: min(34rem, calc(100% - 2rem)); /* Limite la largeur et l'adapte aux petits écrans. */
+    padding: 0.35rem; /* Crée un espace entre les deux bordures. */
+    transform: translate(-50%, -50%); /* Centre précisément la barre sur sa position. */
+    border: 2px solid white; /* Ajoute la bordure extérieure blanche et continue. */
+    border-radius: 999px; /* Arrondit fortement les coins de la barre. */
+    background-color: rgba(19, 19, 19, 0.30); /* Ajoute un fond sombre semi-transparent. */
+} 
+
+.google-search-bar { /* Style le conteneur intérieur de la barre. */
+    display: flex; /* Place le champ et le bouton sur une même ligne. */
+    align-items: center; /* Centre le champ et le bouton verticalement. */
+    gap: 0.5rem; /* Ajoute un espace entre le champ et le bouton. */
+    padding: 0.4rem; /* Crée de l'espace autour du contenu intérieur. */
+    border: 2px dotted red; /* Ajoute la bordure intérieure blanche en pointillés. */
+    border-radius: 999px; /* Arrondit la bordure intérieure. */
+} 
+
+.google-search input { /* Style le champ où l'utilisateur saisit sa recherche. */
+    flex: 1; /* Utilise tout l'espace disponible dans la barre. */
+    min-width: 0; /* Autorise le champ à rétrécir sur les petits écrans. */
+    padding: 0.7rem; /* Ajoute de l'espace vertical dans le champ. */
+    border: 0; /* Retire la bordure par défaut du champ. */
+    outline: 0; /* Retire le contour par défaut, remplacé par le focus visible plus bas. */
+    background: transparent; /* Laisse apparaître le fond de la barre. */
+    color: #ffffff; /* Affiche le texte saisi en blanc. */
+    align-items: center; /* Sans effet ici : le champ n'est pas un conteneur flex ou grille. */
+}
+
+
+.google-search input::placeholder { /* Style le texte indicatif du champ. */
+    color: white; /* Affiche le texte indicatif en blanc. */
+    font-size: 0.9rem; /* Agrandit le texte indicatif. */
+    font-style: italic; /* Italique le texte indicatif. */
+} 
+
+.google-search button { /* Style le bouton avec l'emoji loupe. */
+    display: grid; /* Utilise une grille pour centrer l'emoji. */
+    flex: 0 0 auto; /* Empêche le bouton de rétrécir. */
+    width: 3rem; /* Définit la largeur du bouton. */
+    height: 3rem; /* Définit la hauteur du bouton. */
+    place-items: center; /* Centre l'emoji horizontalement et verticalement. */
+    border: 0; /* Retire la bordure par défaut du bouton. */
+    background: transparent; /* Laisse apparaître le fond du conteneur. */
+    cursor: pointer; /* Affiche le curseur de clic au survol. */
+    font-size: 1.3rem; /* Agrandit l'emoji pour qu'il soit bien visible. */
+} 
+
+.google-search button:hover { /* Change l'apparence du bouton au survol. */
+    transform: scale(1.4); /* Agrandit le bouton pour signaler le survol. */
+}
+
+/* FIN DE LA BARRE DE RECHERCHE GOOGLE */
+
+/* FIN DE L'EN-TETE */
+
+/* ___________________________________________________________ */
+
+/* ___________________________________________________________ */
+
+/* PAGE ACCUEIL */
+
+p.intro {
+    padding: 3% 10%; /* Limite la largeur du texte et crée de l'espace autour. */
+    text-align: center; /* Centre le paragraphe d'introduction. */
+    font-size: 1.3rem; /* Améliore le confort de lecture du texte d'ouverture. */
+    color: #ffffff; /* Assure le contraste avec le fond. */
+}
+
+p.intro-histoire {
+    margin: 2rem 7rem; /* Sépare et resserre le texte d'introduction historique. */
+    padding: 1rem; /* Évite que le texte touche les bords de son bloc. */
+    border-radius: 20px; /* Arrondit le bloc d'introduction. */
+    text-align: center; /* Centre le texte historique. */
+    font-size: 1.3rem; /* Améliore sa lisibilité. */
+    background-color: #292929; /* Détache le bloc du fond de page. */
+    color: #ffffff; /* Assure le contraste du texte. */
+}
+
+p.dev-history {
+    padding: 0; /* Retire l'espacement interne inutile dans la cellule. */
+    margin: 0; /* Aligne le récit sur le bord de sa cellule. */
+    text-align: left; /* Facilite la lecture du récit long. */
+    font-size: 1.3rem; /* Maintient une taille lisible. */
+    color: #ffffff; /* Contraste le texte sur le fond sombre. */
+}
 
 /* DEBUT DE LA FRISE CHRONOLOGIQUE */
 
@@ -538,6 +544,150 @@ strong {
 
 /* ____________________________________________________________ */
 
+/* DEBUT DE LA SECTION HISTOIRE */
+
+.history-table {
+    width: 100%; /* Étend les deux colonnes sur la largeur disponible. */
+    margin: 2rem; /* Sépare le tableau du texte qui le précède et le suit. */
+    table-layout: fixed; /* Stabilise les largeurs des colonnes récit et média. */
+    background: transparent; /* Laisse apparaître le fond de la page. */
+    border: 0; /* Retire le cadre natif du tableau de mise en page. */
+}
+
+.history-table td {
+    padding: 1rem; /* Sépare le contenu des colonnes. */
+    border: 0; /* Évite les séparateurs entre le récit et la vidéo. */
+    vertical-align: center; /* Valeur non valide ici, ignorée par les navigateurs. */
+}
+
+.history-text {
+    width: 35%; /* Réserve une part de la largeur au récit. */
+    padding-right: 2.5rem; /* Sépare le texte du lecteur vidéo. */
+}
+
+.history-text .dev-history {
+    column-count: 1; /* Garde le récit sur une seule colonne de lecture. */
+}
+
+.history-media {
+    align-items: center; /* Sans effet tant que la cellule n'est pas flex ou grille. */
+    width: 42%; /* Réserve la largeur nécessaire au lecteur. */
+}
+
+.history-video {
+    display: block; /* Évite l'espace de ligne sous le lecteur. */
+    margin: 1rem; /* Sépare le lecteur des bords de sa cellule. */
+    width: 90%; /* Laisse une marge latérale dans la cellule vidéo. */
+    height: auto; /* Conserve le rapport défini par aspect-ratio. */
+    aspect-ratio: 16 / 9; /* Garde le format standard d'une vidéo. */
+    border: 0; /* Retire le cadre par défaut de l'iframe. */
+}
+
+/* FIN DE LA SECTION HISTOIRE */
+
+/* FIN DE LA PAGE ACCUEIL */
+
+/* ___________________________________________________________ */
+
+/* ___________________________________________________________ */
+
+/* PAGE RÈGLES */
+
+/* DEBUT DE LA SECTION CONTAINER */
+
+.rule-section {
+    display: flex; /* Place le texte et l'image côte à côte. */
+    align-items: center; /* Aligne les deux contenus verticalement. */
+    gap: 1.5rem; /* Sépare le texte de l'image. */
+    margin: 3rem 5rem; /* Espace chaque bloc des autres contenus. */
+    text-align: left; /* Aligne les paragraphes pour faciliter la lecture. */
+    padding: 2rem; /* Évite que le contenu touche la bordure. */
+    color: #ffffff; /* Assure le contraste des paragraphes. */
+    border: dashed rgba(253, 0, 0, 0.4) 8px; /* Encadre chaque thème avec un trait rouge discret. */
+    border-radius: 20px; /* Arrondit les coins du bloc de règle. */
+    background-color: #333333; /* Sépare visuellement le bloc du fond de page. */
+}
+
+.rule-section p {
+    flex: 1; /* Laisse le texte occuper l'espace restant. */
+    margin: 0; /* Retire la marge par défaut du paragraphe. */
+    line-height: 1.5; /* Aère les lignes du texte explicatif. */
+    font-size: 1.3rem; /* Maintient une taille lisible. */
+    padding-top: 2rem; /* Éloigne le texte du haut du bloc. */
+    padding-bottom: 2rem; /* Éloigne le texte du bas du bloc. */
+    padding-left: 1.5rem; /* Décale le texte de la bordure intérieure. */
+}
+
+.rule-section img {
+    width: 500px; /* Définit la largeur de référence des illustrations. */
+    height: auto; /* Conserve les proportions de chaque image. */
+    max-width: 400px; /* Empêche l'image de dépasser sa largeur maximale. */
+    border: solid #fd0000 2px; /* Relie visuellement l'image au thème du site. */
+    border-radius: 5%; /* Arrondit légèrement les coins de l'image. */
+}
+
+.rule-section.imgToRight {
+    flex-direction: row; /* Place l'image à droite du texte. */
+}
+
+.rule-section.imgToLeft {
+    flex-direction: row-reverse; /* Inverse l'ordre pour placer l'image à gauche. */
+}
+
+/* FIN DE LA SECTION CONTAINER */
+
+/* ____________________________________________________________ */
+
+
+/* DEBUT DE LA LIGHTBOX */
+
+.lightbox {
+    display: none; /* Cache l'image agrandie tant qu'elle n'est pas sélectionnée. */
+}
+
+.lightbox:target {
+    position: fixed; /* Affiche la lightbox par-dessus la page. */
+    inset: 0; /* Étend le fond sur toute la fenêtre. */
+    z-index: 1000; /* Place la lightbox au-dessus du reste du contenu. */
+    display: flex; /* Centre l'image dans la fenêtre. */
+    align-items: center; /* Centre l'image verticalement. */
+    justify-content: center; /* Centre l'image horizontalement. */
+    padding: 3rem; /* Garde un espace entre l'image et les bords de l'écran. */
+    background: rgba(0, 0, 0, 0.85); /* Assombrit la page derrière l'image. */
+}
+
+.lightbox_fond {
+    position: absolute; /* Place le lien de fermeture sous l'image. */
+    inset: 0; /* Rend toute la zone autour de l'image cliquable pour fermer. */
+}
+
+.lightbox img {
+    position: relative; /* Permet de placer l'image devant le fond cliquable. */
+    z-index: 1; /* Garde l'image au-dessus du lien de fermeture du fond. */
+    width: auto; /* Conserve la largeur naturelle de l'image. */
+    max-width: 90vw; /* Empêche l'image de dépasser de l'écran en largeur. */
+    max-height: 90vh; /* Empêche l'image de dépasser de l'écran en hauteur. */
+    object-fit: contain; /* Affiche l'image entière sans la déformer. */
+}
+
+.lightbox_fermer {
+    position: absolute; /* Place la croix indépendamment de l'image. */
+    top: 1rem; /* Positionne la croix près du bord supérieur. */
+    right: 1.5rem; /* Positionne la croix près du bord droit. */
+    z-index: 2; /* Affiche la croix au-dessus de l'image et du fond. */
+    color: white; /* Rend la croix visible sur le fond sombre. */
+    font-size: 2.5rem; /* Agrandit la croix pour faciliter le clic. */
+    text-decoration: none; /* Retire le soulignement du lien. */
+}
+
+/* FIN DE LA LIGHTBOX */
+
+/* FIN DE LA PAGE RÈGLES */
+
+/* ___________________________________________________________ */
+
+/* ___________________________________________________________ */
+
 /* DEBUT DE LA SECTION PALMARÈS */
 
 .palmares-section {
@@ -742,133 +892,3 @@ strong {
 /* FIN DE LA SECTION PALMARÈS */
 
 /* ____________________________________________________________ */
-
-/* DEBUT DE LA SECTION CONTAINER */
-
-.rule-section {
-    display: flex; /* Place le texte et l'image côte à côte. */
-    align-items: center; /* Aligne les deux contenus verticalement. */
-    gap: 1.5rem; /* Sépare le texte de l'image. */
-    margin: 3rem 5rem; /* Espace chaque bloc des autres contenus. */
-    text-align: left; /* Aligne les paragraphes pour faciliter la lecture. */
-    padding: 2rem; /* Évite que le contenu touche la bordure. */
-    color: #ffffff; /* Assure le contraste des paragraphes. */
-    border: dashed rgba(253, 0, 0, 0.4) 8px; /* Encadre chaque thème avec un trait rouge discret. */
-    border-radius: 20px; /* Arrondit les coins du bloc de règle. */
-    background-color: #333333; /* Sépare visuellement le bloc du fond de page. */
-}
-
-.rule-section p {
-    flex: 1; /* Laisse le texte occuper l'espace restant. */
-    margin: 0; /* Retire la marge par défaut du paragraphe. */
-    line-height: 1.5; /* Aère les lignes du texte explicatif. */
-    font-size: 1.3rem; /* Maintient une taille lisible. */
-    padding-top: 2rem; /* Éloigne le texte du haut du bloc. */
-    padding-bottom: 2rem; /* Éloigne le texte du bas du bloc. */
-    padding-left: 1.5rem; /* Décale le texte de la bordure intérieure. */
-}
-
-.rule-section img {
-    width: 500px; /* Définit la largeur de référence des illustrations. */
-    height: auto; /* Conserve les proportions de chaque image. */
-    max-width: 400px; /* Empêche l'image de dépasser sa largeur maximale. */
-    border: solid #fd0000 2px; /* Relie visuellement l'image au thème du site. */
-    border-radius: 5%; /* Arrondit légèrement les coins de l'image. */
-}
-
-.rule-section.imgToRight {
-    flex-direction: row; /* Place l'image à droite du texte. */
-}
-
-.rule-section.imgToLeft {
-    flex-direction: row-reverse; /* Inverse l'ordre pour placer l'image à gauche. */
-}
-
-/* FIN DE LA SECTION CONTAINER */
-
-/* ____________________________________________________________ */
-
-
-/* DEBUT DE LA LIGHTBOX */
-
-.lightbox {
-    display: none; /* Cache l'image agrandie tant qu'elle n'est pas sélectionnée. */
-}
-
-.lightbox:target {
-    position: fixed; /* Affiche la lightbox par-dessus la page. */
-    inset: 0; /* Étend le fond sur toute la fenêtre. */
-    z-index: 1000; /* Place la lightbox au-dessus du reste du contenu. */
-    display: flex; /* Centre l'image dans la fenêtre. */
-    align-items: center; /* Centre l'image verticalement. */
-    justify-content: center; /* Centre l'image horizontalement. */
-    padding: 3rem; /* Garde un espace entre l'image et les bords de l'écran. */
-    background: rgba(0, 0, 0, 0.85); /* Assombrit la page derrière l'image. */
-}
-
-.lightbox_fond {
-    position: absolute; /* Place le lien de fermeture sous l'image. */
-    inset: 0; /* Rend toute la zone autour de l'image cliquable pour fermer. */
-}
-
-.lightbox img {
-    position: relative; /* Permet de placer l'image devant le fond cliquable. */
-    z-index: 1; /* Garde l'image au-dessus du lien de fermeture du fond. */
-    width: auto; /* Conserve la largeur naturelle de l'image. */
-    max-width: 90vw; /* Empêche l'image de dépasser de l'écran en largeur. */
-    max-height: 90vh; /* Empêche l'image de dépasser de l'écran en hauteur. */
-    object-fit: contain; /* Affiche l'image entière sans la déformer. */
-}
-
-.lightbox_fermer {
-    position: absolute; /* Place la croix indépendamment de l'image. */
-    top: 1rem; /* Positionne la croix près du bord supérieur. */
-    right: 1.5rem; /* Positionne la croix près du bord droit. */
-    z-index: 2; /* Affiche la croix au-dessus de l'image et du fond. */
-    color: white; /* Rend la croix visible sur le fond sombre. */
-    font-size: 2.5rem; /* Agrandit la croix pour faciliter le clic. */
-    text-decoration: none; /* Retire le soulignement du lien. */
-}
-
-/* FIN DE LA LIGHTBOX */
-
-/* ____________________________________________________________ */
-
-/* DEBUT DE LA SECTION HISTOIRE */
-
-.history-table {
-    width: 100%; /* Étend les deux colonnes sur la largeur disponible. */
-    margin: 2rem; /* Sépare le tableau du texte qui le précède et le suit. */
-    table-layout: fixed; /* Stabilise les largeurs des colonnes récit et média. */
-    background: transparent; /* Laisse apparaître le fond de la page. */
-    border: 0; /* Retire le cadre natif du tableau de mise en page. */
-}
-
-.history-table td {
-    padding: 1rem; /* Sépare le contenu des colonnes. */
-    border: 0; /* Évite les séparateurs entre le récit et la vidéo. */
-    vertical-align: center; /* Valeur non valide ici, ignorée par les navigateurs. */
-}
-
-.history-text {
-    width: 35%; /* Réserve une part de la largeur au récit. */
-    padding-right: 2.5rem; /* Sépare le texte du lecteur vidéo. */
-}
-
-.history-text .dev-history {
-    column-count: 1; /* Garde le récit sur une seule colonne de lecture. */
-}
-
-.history-media {
-    align-items: center; /* Sans effet tant que la cellule n'est pas flex ou grille. */
-    width: 42%; /* Réserve la largeur nécessaire au lecteur. */
-}
-
-.history-video {
-    display: block; /* Évite l'espace de ligne sous le lecteur. */
-    margin: 1rem; /* Sépare le lecteur des bords de sa cellule. */
-    width: 90%; /* Laisse une marge latérale dans la cellule vidéo. */
-    height: auto; /* Conserve le rapport défini par aspect-ratio. */
-    aspect-ratio: 16 / 9; /* Garde le format standard d'une vidéo. */
-    border: 0; /* Retire le cadre par défaut de l'iframe. */
-}
