@@ -1,0 +1,264 @@
+
+
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./style/style.css">
+    <title>Accueil - F1Hub</title>
+</head>
+
+<body id="top-p1">
+
+    <header>
+        <img src="./style/images/F1Mercedes-AMG.gif" alt="GIFF1">
+        <h1>Bienvenue sur F1Hub</h1>
+        
+        <!-- Barre de recherche Google -->
+        <form class="google-search" action="https://www.google.com/search" method="get" role="search">
+            <div class="google-search-bar">
+                <input type="search" name="q" placeholder="Recherche Google..." aria-label="Recherche Google" required>
+                <button type="submit" aria-label="Lancer la recherche Google"> 🔍  </button>
+            </div>
+        </form>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html" class="BtnA" aria-current="page">Accueil</a></li>
+                <li><a href="regles.html" class="BtnR">Règles</a></li>
+                <li><a href="palmares.html" class="BtnP">Palmarès</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <img src="./style/images/Damier.png" alt="damier" class="damier">
+
+    <!-- Présentation générale de la discipline -->
+    <p class="intro">
+    Considérée comme la discipline reine du <strong>sport automobile</strong>, la Formule 1 est une compétition mondiale où des <strong>monoplaces</strong> très sophistiquées s’affrontent lors de <strong>Grands Prix</strong>, 
+    sur des circuits ou des tracés urbains <strong>aux quatre coins du globe</strong>. Véritable laboratoire technologique, chaque voiture y est sculptée pour que l'air la plaque au sol 
+    <strong>— c'est l'aérodynamisme —</strong>, lui permettant d'aborder les virages à très haute vitesse sans glisser, tandis que <strong>moteurs hybrides, stratégie et arrêts aux stands se jouent à la seconde près</strong>. 
+    Pour dompter ces engins, les pilotes suivent une hygiène de vie d’athlète très stricte afin de préserver une condition physique idéale et des <strong>temps de réaction ultra-rapides</strong>. Sur la piste, 
+    l'effort est extrême : leur corps encaisse de violentes <strong>forces « G »</strong> qui multiplient le poids ressenti par leur tête et leurs membres à chaque virage et freinage. Mais au-delà de la vitesse pure, 
+    la F1 reste une aventure profondément humaine où <strong>le pilote fait équipe en direct avec des dizaines d’ingénieurs et de mécaniciens</strong>, unissant l'expertise technique et le dépassement physique dans un même élan.
+    Elle est aujourd’hui présentée comme le <strong>troisième plus grand événement sportif mondial</strong>, derrière les Jeux olympiques et la Coupe du monde de football.
+    </p>
+
+    <!-- Section qui contient la frise chronologique. -->
+    <section class="timeline-section">
+        <!-- Titre visible de la frise. -->
+        <h2 id="timeline-title">Quelques dates clés de la Formule 1</h2>
+        <h3 class="timeline-subtitle">Survolez les cartes</h3>
+        <!-- Liste ordonnée des événements, présentée comme une frise par le CSS. -->
+        <ol class="timeline">
+            <!-- Première étape, placée au-dessus de la ligne sur grand écran. -->
+            <li class="timeline_event timeline_event_top">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Date au format lisible par les navigateurs et outils d'assistance. -->
+                    <time datetime="1950-05-13">13 mai 1950</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>Premier Grand Prix officiel du championnat du monde, à Silverstone (Royaume-Uni), sur un ancien aérodrome militaire. Giuseppe Farina gagne avec Alfa Romeo et devient le premier champion du monde.</p>
+                </article>
+            </li>
+            <!-- Deuxième étape, placée au-dessous de la ligne sur grand écran. -->
+            <li class="timeline_event timeline_event_bottom">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Année de l'événement, indiquée dans un élément de date. -->
+                    <time datetime="1958">1958</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>Création du championnat du monde des constructeurs, qui s’ajoute à celui des pilotes.</p>
+                </article>
+            </li>
+            <!-- Troisième étape, placée au-dessus de la ligne sur grand écran. -->
+            <li class="timeline_event timeline_event_top">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Année de l'événement, indiquée dans un élément de date. -->
+                    <time datetime="1994-05-01">1er mai 1994</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>Au GP de Saint-Marin, le triple champion brésilien Ayrton Senna meurt le lendemain de l’Autrichien Roland Ratzenberger. Ces drames accélèrent la réforme de la sécurité par la FIA : circuits, casques et monoplaces, qui protège depuis de nombreuses vies.</p>
+                </article>
+            </li>
+            <!-- Quatrième étape, placée au-dessous de la ligne sur grand écran. -->
+            <li class="timeline_event timeline_event_bottom">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Année de l'événement, indiquée dans un élément de date. -->
+                    <time datetime="2004-08-29">29 août 2004</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>Deuxième à Spa-Francorchamps avec Ferrari, Michael Schumacher décroche son 7ᵉ titre mondial. Il établit un record jugé inaccessible et conclut l’une des plus grandes dominations d’équipe de l’ère moderne.</p>
+                </article>
+            </li>
+            <!-- Cinquième étape, placée au-dessus de la ligne sur grand écran. -->
+            <li class="timeline_event timeline_event_top">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Année de l'événement, indiquée dans un élément de date. -->
+                    <time datetime="2014-03-16">16 mars 2014</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>Le GP d’Australie inaugure les moteurs V6 turbo hybrides et la récupération d’énergie (MGU-K et MGU-H), amorçant la transition énergétique de la F1. C’est aussi le début des 8 titres constructeurs consécutifs de Mercedes.</p>
+                </article>
+            </li>
+            <!-- Sixième étape, placée au-dessous de la ligne sur grand écran. -->
+             <li class="timeline_event timeline_event_bottom">
+                <!-- Trait vertical reliant le point à la carte. -->
+                <span class="timeline_connector"></span>
+                <!-- Point indiquant la date sur la frise. -->
+                <span class="timeline_marker"></span>
+                <!-- Carte contenant la date et son explication. -->
+                <article class="timeline_card">
+                    <!-- Année de l'événement, indiquée dans un élément de date. -->
+                    <time datetime="2020-11-15">15 novembre 2020</time>
+                    <!-- Explication de l'événement historique. -->
+                    <p>
+                        Sous la pluie du GP de Turquie, Lewis Hamilton remporte son 7ᵉ titre et égale le record de Schumacher. Il dépasse aussi les 100 victoires et les 100 pole positions.
+                    </p>
+                </article>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Section réservée à une vidéo YouTube. -->
+    <!-- Présentation vidéo intégrée, conservée dans un conteneur adaptatif. -->
+    <section class="video-section">
+        <h2>Qu'est-ce que la Formule 1 ?</h2>
+        <!-- Conteneur qui adapte le lecteur à la largeur de l'écran. -->
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/9y00K-_pvuA?si=teA9007dkj-2R6lR&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <!-- Indique le raccourci clavier pour passer la vidéo en plein écran. -->
+        <p class="Fullscreen">Une fois la vidéo lancé vous pouvez appyez <br> sur la touche F pour la regarder en plein écran</p>
+    </section>
+
+    <!-- Présente l'histoire de la F1 avant le tableau texte/vidéo. -->
+    <h2>La F1 et son histoire :</h2>
+        <p class="intro-histoire">
+            Née en 1950 sur le circuit britannique de Silverstone, la Formule 1 s'est imposée en plus de sept décennies comme le 
+            sommet absolu du sport automobile mondial. Conçue à l'origine comme le prolongement des grands prix d'avant-guerre, 
+            cette discipline reine a traversé les époques en conjuguant la prise de risque extrême des pilotes, le génie des ingénieurs 
+            et l'essor médiatique planétaire, pour devenir un véritable laboratoire technologique à ciel ouvert.
+        </p>
+   
+    <!-- Tableau de mise en page : le récit occupe la première colonne, la vidéo la seconde. -->
+    <table class="history-table">
+        <tbody>
+            <!-- Ligne unique avec le récit historique et la vidéo associée. -->
+            <tr>
+                <!-- Cellule du récit historique. -->
+                <td class="history-text">
+                    <p class="dev-history">
+                        L'histoire de la Formule 1 est une quête permanente de vitesse rythmée par des révolutions techniques, 
+                        des <strong>duels légendaires et le renforcement continu de la sécurité.</strong> Des années 1950 à 1980, la discipline 
+                        passe des machines rudimentaires pilotées par Fangio ou Clark — bouleversées par le moteur arrière de Cooper — 
+                        à l'ère de l'effet de sol de Lotus, des turbos surpuissants et de la rivalité mythique entre Senna et Prost, 
+                        portée par la médiatisation de Bernie Ecclestone. <strong>Après le drame d'Imola en 1994, qui déclenche une révolution 
+                        sécuritaire majeure (carbone, HANS, halo),</strong> la F1 connaît les cycles de domination de Schumacher, Red Bull et Mercedes, 
+                        tout en adoptant les <strong>moteurs hybrides en 2014.</strong> Aujourd'hui, sous l'impulsion de Liberty Media, la discipline s'est largement
+                        mondialisée et poursuit sa transition écologique avec l'arrivée de carburants 100 % durables en 2026.
+                    </p>
+                </td>
+                <!-- Colonne contenant le lecteur vidéo associé au récit. -->
+                <td class="history-media">
+                    <iframe class="history-video" src="https://www.youtube.com/embed/CohR9SNvhz8?si=QT-_4e5CbrtmN6X1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Lexique des principaux termes utilisés dans les autres sections. -->
+    <section class="keyTerms-section">
+        <h2>Les termes clés de la Formule 1</h2>
+        <div class="keyTerms-table-container">
+            <table class="keyTerms-table">
+                <!-- En-têtes : chaque ligne associe un terme à sa définition. -->
+                <thead>
+                    <!-- Ligne d'en-tête qui nomme les deux colonnes du lexique. -->
+                    <tr>
+                        <th>Terme</th>
+                        <th>Définition</th>
+                    </tr>
+                </thead>
+                <!-- Chaque ligne de données présente un terme (en-tête de ligne), puis sa définition. -->
+                <tbody>
+                    <!-- Définition du terme « Grand Prix ». -->
+                    <tr>
+                        <th>Grand Prix (GP)</th>
+                        <td>Une course du championnat, organisée sur un circuit pendant un week-end de compétition.</td>
+                    </tr>
+                    <!-- Définition du terme « Pole position ». -->
+                    <tr>
+                        <th>Pole position</th>
+                        <td>La première place sur la grille de départ, obtenue grâce au meilleur temps des qualifications.</td>
+                    </tr>
+                    <!-- Définition du terme « Aérodynamisme ». -->
+                    <tr>
+                        <th>Aérodynamisme</th>
+                        <td>La façon dont l’air circule autour de la voiture, notamment pour améliorer son adhérence et sa vitesse.</td>
+                    </tr>
+                    <!-- Définition du terme « Arrêt aux stands ». -->
+                    <tr>
+                        <th>Arrêt aux stands</th>
+                        <td>Pause rapide pendant la course pour changer les pneus ou réparer la voiture.</td>
+                    </tr>
+                    <!-- Définition du terme « Forces G ». -->
+                    <tr>
+                        <th>Forces G</th>
+                        <td>Accélérations intenses ressenties par le pilote lors des virages, freinages et accélérations.</td>
+                    </tr>
+                    <!-- Définition du terme « Halo ». -->
+                    <tr>
+                        <th>Halo</th>
+                        <td>Arceau de protection au-dessus du cockpit, conçu pour protéger la tête du pilote.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Navigation secondaire et lien de retour en haut de page. -->
+    <footer>
+        <div class="footer_main">
+            <div class="footer_brand">
+                <a class="footer_logo" href="index.html">F1Hub</a>
+                <p>Votre espace pour découvrir la Formule 1 : son histoire, ses règles et ses champions.</p>
+            </div>
+            <nav class="footer_nav" aria-label="Navigation de pied de page">
+                <h2>Navigation</h2>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="regles.html">Règles</a></li>
+                    <li><a href="palmares.html">Palmarès</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="footer_bottom">
+            <p>&copy; 2026 F1Hub. Tous droits réservés.</p>
+            <a href="#top-p1">Retour en haut ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>

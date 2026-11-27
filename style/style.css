@@ -1,0 +1,874 @@
+html {
+    background-color: #292929; /* Crée un fond sombre visible autour de la page. */
+}
+
+body {
+    margin: 0 4%; /* Laisse une marge latérale autour du contenu. */
+    background-color: #131313; /* Distingue la page de son arrière-plan. */
+    border: #fd0000 3px solid; /* Encadre le site avec la couleur rouge du thème. */
+    border-radius: 10px; /* Arrondit les coins du cadre principal. */
+}
+
+/* ______________________________________________________ */
+
+/* DEBUT DE L'EN-TETE */
+
+header {
+    position: relative; /* Sert de repère aux éléments superposés dans l'en-tête. */
+}
+
+header img {
+    display: block; /* Supprime l'espace de ligne sous l'image. */
+    width: 100%; /* Étire l'image sur la largeur de l'en-tête. */
+    height: auto; /* Conserve les proportions de l'image. */
+    max-height: 600px; /* Limite la hauteur de la bannière. */
+    border-radius: 6px; /* Aligne les coins sur ceux du cadre. */
+    filter: brightness(0.5); /* Assombrit l'image pour rendre les textes lisibles. */
+}
+
+header h1 {
+    position: absolute; /* Superpose le titre à la bannière. */
+    top: 1.5rem; /* Place le titre près du bord supérieur. */
+    left: 50%; /* Positionne son point de départ au centre. */
+    transform: translateX(-50%); /* Centre le titre quelle que soit sa largeur. */
+    color: #ffffff; /* Contraste le titre avec la bannière assombrie. */
+    text-shadow: 0 1px 4px #000000; /* Renforce sa lisibilité sur l'image. */
+    font-size: 3rem; /* Donne au titre une forte hiérarchie visuelle. */
+    font-weight: bold; /* Met en évidence le titre principal, en le mettant en gras. */
+    font-style: italic; /* Met le texte en italique. */
+}
+
+header nav {
+    position: absolute; /* Superpose la navigation à la bannière. */
+    bottom: 3rem; /* Place les liens près du bas de l'en-tête. */
+    left: 50%; /* Aligne le point de départ au centre. */
+    transform: translateX(-50%); /* Centre la navigation horizontalement. */
+    color: #ffffff; /* Rend les liens visibles sur l'image assombrie. */
+}
+
+header ul {
+    display: flex; /* Aligne les liens sur une même ligne. */
+    justify-content: center; /* Centre le groupe de liens. */
+    gap: 3rem; /* Sépare les entrées de navigation. */
+    margin: 0; /* Retire la marge native de la liste. */
+    padding: 0; /* Retire son retrait natif. */
+    list-style: none; /* Masque les puces de la liste de liens. */
+    font-size: 1.6rem; /* Rend les liens faciles à repérer. */
+}
+
+header li {
+    transition: transform 0.2s ease; /* Adoucit l'animation au survol. */
+}
+
+header li:hover {
+    transform: scale(1.3); /* Agrandit le lien survolé. */
+}
+
+header a {
+    color: inherit; /* Reprend la couleur définie sur la navigation. */
+    text-decoration: none; /* Retire le soulignement par défaut des liens. */
+}
+
+.BtnA, .BtnR, .BtnH, .BtnP {
+    border: 2px solid white; /* Délimite chaque bouton de navigation. */
+    padding: 0.5rem; /* Agrandit la zone visuelle et cliquable. */
+}
+
+header nav a[aria-current="page"] {
+    background-color: rgba(253, 0, 0, 0.4); /* Signale la page actuellement ouverte. */
+}
+
+/* FIN DE L'EN-TETE */
+
+/* ___________________________________________________________ */
+
+/* DEBUT DE LA BARRE DE RECHERCHE GOOGLE */
+
+.google-search { /* Style la barre de recherche Google externe. */
+    position: absolute; /* Positionne la barre par rapport à l'en-tête. */
+    top: 20rem; /* Place la barre un peu sous le milieu de l'en-tête. */
+    left: 50%; /* Aligne le bord gauche au centre horizontal. */
+    z-index: 1; /* Place la barre au-dessus de l'image d'en-tête. */
+    box-sizing: border-box; /* Inclut bordures et marges internes dans la largeur. */
+    width: min(34rem, calc(100% - 2rem)); /* Limite la largeur et l'adapte aux petits écrans. */
+    padding: 0.35rem; /* Crée un espace entre les deux bordures. */
+    transform: translate(-50%, -50%); /* Centre précisément la barre sur sa position. */
+    border: 2px solid white; /* Ajoute la bordure extérieure blanche et continue. */
+    border-radius: 999px; /* Arrondit fortement les coins de la barre. */
+    background-color: rgba(19, 19, 19, 0.30); /* Ajoute un fond sombre semi-transparent. */
+} 
+
+.google-search-bar { /* Style le conteneur intérieur de la barre. */
+    display: flex; /* Place le champ et le bouton sur une même ligne. */
+    align-items: center; /* Centre le champ et le bouton verticalement. */
+    gap: 0.5rem; /* Ajoute un espace entre le champ et le bouton. */
+    padding: 0.4rem; /* Crée de l'espace autour du contenu intérieur. */
+    border: 2px dotted red; /* Ajoute la bordure intérieure blanche en pointillés. */
+    border-radius: 999px; /* Arrondit la bordure intérieure. */
+} 
+
+.google-search input { /* Style le champ où l'utilisateur saisit sa recherche. */
+    flex: 1; /* Utilise tout l'espace disponible dans la barre. */
+    min-width: 0; /* Autorise le champ à rétrécir sur les petits écrans. */
+    padding: 0.7rem; /* Ajoute de l'espace vertical dans le champ. */
+    border: 0; /* Retire la bordure par défaut du champ. */
+    outline: 0; /* Retire le contour par défaut, remplacé par le focus visible plus bas. */
+    background: transparent; /* Laisse apparaître le fond de la barre. */
+    color: #ffffff; /* Affiche le texte saisi en blanc. */
+    align-items: center; /* Sans effet ici : le champ n'est pas un conteneur flex ou grille. */
+}
+
+
+.google-search input::placeholder { /* Style le texte indicatif du champ. */
+    color: white; /* Affiche le texte indicatif en blanc. */
+    font-size: 0.9rem; /* Agrandit le texte indicatif. */
+    font-style: italic; /* Italique le texte indicatif. */
+} 
+
+.google-search button { /* Style le bouton avec l'emoji loupe. */
+    display: grid; /* Utilise une grille pour centrer l'emoji. */
+    flex: 0 0 auto; /* Empêche le bouton de rétrécir. */
+    width: 3rem; /* Définit la largeur du bouton. */
+    height: 3rem; /* Définit la hauteur du bouton. */
+    place-items: center; /* Centre l'emoji horizontalement et verticalement. */
+    border: 0; /* Retire la bordure par défaut du bouton. */
+    background: transparent; /* Laisse apparaître le fond du conteneur. */
+    cursor: pointer; /* Affiche le curseur de clic au survol. */
+    font-size: 1.3rem; /* Agrandit l'emoji pour qu'il soit bien visible. */
+} 
+
+.google-search button:hover { /* Change l'apparence du bouton au survol. */
+    transform: scale(1.4); /* Agrandit le bouton pour signaler le survol. */
+}
+
+/* FIN DE LA BARRE DE RECHERCHE GOOGLE */
+
+/* ___________________________________________________________________ */
+
+/* DEBUT DIVERS */
+
+h2 {
+    align-items: center; /* N'agit que si le titre devient un conteneur flex ou grille. */
+    text-align: center; /* Centre le texte des titres de section. */
+    color: white; /* Maintient le contraste sur les fonds sombres. */
+    text-decoration: underline; /* Distingue visuellement les titres. */
+}
+
+p.intro {
+    padding: 3% 10%; /* Limite la largeur du texte et crée de l'espace autour. */
+    text-align: center; /* Centre le paragraphe d'introduction. */
+    font-size: 1.3rem; /* Améliore le confort de lecture du texte d'ouverture. */
+    color: #ffffff; /* Assure le contraste avec le fond. */
+}
+
+p.intro-histoire {
+    margin: 2rem 7rem; /* Sépare et resserre le texte d'introduction historique. */
+    padding: 1rem; /* Évite que le texte touche les bords de son bloc. */
+    border-radius: 20px; /* Arrondit le bloc d'introduction. */
+    text-align: center; /* Centre le texte historique. */
+    font-size: 1.3rem; /* Améliore sa lisibilité. */
+    background-color: #292929; /* Détache le bloc du fond de page. */
+    color: #ffffff; /* Assure le contraste du texte. */
+}
+
+p.dev-history {
+    padding: 0; /* Retire l'espacement interne inutile dans la cellule. */
+    margin: 0; /* Aligne le récit sur le bord de sa cellule. */
+    text-align: left; /* Facilite la lecture du récit long. */
+    font-size: 1.3rem; /* Maintient une taille lisible. */
+    color: #ffffff; /* Contraste le texte sur le fond sombre. */
+}
+
+footer {
+    padding: 2rem 8% 1rem; /* Aère les contenus du pied de page. */
+    background-color: #1f1f1f; /* Distingue le pied de page du contenu principal. */
+    color: #ffffff; /* Définit la couleur de base de ses textes. */
+    border-top: none; /* Évite une séparation supérieure supplémentaire. */
+    border-radius: 0 0 10px 10px; /* Suit les coins inférieurs du cadre de page. */
+}
+
+.footer_main {
+    display: flex; /* Dispose la marque et la navigation côte à côte. */
+    justify-content: space-between; /* Éloigne les deux groupes dans le pied de page. */
+    gap: 2rem; /* Maintient un espace minimal entre les groupes. */
+    max-width: 70rem; /* Évite d'étirer excessivement le contenu sur grand écran. */
+    margin: 0 auto; /* Centre le contenu dans le pied de page. */
+    padding-bottom: 1.2rem; /* Sépare le contenu de la ligne inférieure. */
+}
+
+.footer_brand {
+    max-width: 24rem; /* Limite la largeur du texte de présentation. */
+}
+
+.footer_logo {
+    color: #ffffff; /* Maintient la lisibilité du lien de marque. */
+    font-size: 1.8rem; /* Donne au nom du site un rôle de sous-titre. */
+    font-weight: bold; /* Renforce la présence de la marque. */
+    text-decoration: none; /* Retire le soulignement du lien-logo. */
+}
+
+.footer_brand p {
+    line-height: 1.5; /* Aère le texte de présentation du site. */
+}
+
+.footer_nav h2 {
+    margin: 0 0 0.75rem; /* Réserve l'espace sous le titre de navigation. */
+    font-size: 1.1rem; /* Adapte le titre à la taille du pied de page. */
+}
+
+
+.footer_nav ul {
+    display: grid; /* Dispose les liens sur plusieurs colonnes. */
+    grid-template-columns: repeat(2, auto); /* Crée deux colonnes de largeur adaptée. */
+    gap: 0.5rem 1.5rem; /* Sépare les lignes et les colonnes de liens. */
+    margin: 0; /* Retire la marge native de la liste. */
+    padding: 0; /* Retire son retrait natif. */
+    list-style: none; /* Masque les puces des liens. */
+}
+
+
+footer a {
+    color: #ffffff; /* Rend les liens visibles sur le fond du pied de page. */
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: #ff5252; /* Signale le lien pointé ou sélectionné au clavier. */
+}
+
+.footer_bottom {
+    display: flex; /* Place copyright et retour en haut sur une ligne. */
+    justify-content: space-between; /* Écarte les deux contenus. */
+    gap: 1rem; /* Préserve un espace s'ils se rapprochent. */
+    max-width: 70rem; /* Aligne cette ligne sur le contenu principal du pied de page. */
+    margin: 0 auto; /* Centre la ligne dans le pied de page. */
+    padding-top: 1rem; /* Sépare la ligne de la navigation supérieure. */
+    border-top: 1px solid #555555; /* Délimite les informations secondaires. */
+    font-size: 1.1rem; /* Rend les liens et le copyright lisibles. */
+}
+
+.footer_bottom p {
+    margin: 0; /* Supprime l'espacement natif du paragraphe. */
+}
+
+@media (max-width: 600px) {
+    .footer_main,
+    .footer_bottom {
+        flex-direction: column; /* Empile les blocs pour éviter les débordements mobiles. */
+    }
+
+    .footer_nav ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Garde deux colonnes sans débordement. */
+    }
+}
+
+.damier {
+    top: 0; /* Aligne le damier sur le bord supérieur si positionné. */
+    left: 0; /* Aligne le damier sur le bord gauche si positionné. */
+    width: 100%; /* Étire le damier à la largeur du conteneur. */
+    height: 40px; /* Fixe la hauteur de la bande décorative. */
+}
+
+strong {
+    color: #a50000; /* Met en évidence les mots importants de l'introduction. */
+}
+
+/* FIN DU DIVERS */
+
+/* ____________________________________________________________ */
+
+/* DEBUT DE LA FRISE CHRONOLOGIQUE */
+
+.timeline-section { /* Encadre la section complète de la frise. */
+    padding: 1rem 6% 6rem; /* Ajoute de l'espace autour de la frise. */
+    color: #ffffff; /* Définit la couleur du texte de la section en blanc. */
+    background-color: #171717;
+} 
+
+.timeline-section h2 { /* Cible le titre de la frise. */
+    margin: 0 0 1rem; /* Place un espace sous le titre. */
+    color: #ffffff; /* Affiche le titre en blanc. */
+    font-size: 2rem; /* Agrandit le titre. */
+    text-align: center; /* Centre le titre au-dessus de la frise. */
+    text-decoration: underline; /* Souligne le titre pour le distinguer. */
+} 
+
+.timeline-section h3 { /* Cible le sous-titre de la frise. */
+    margin: 0 0 8rem; /* Place un espace sous le sous-titre. */
+    color: #ffffff; /* Affiche le sous-titre en blanc. */
+    font-size: 1.3rem; /* Agrandit le sous-titre. */
+    text-align: center; /* Centre le sous-titre au-dessus de la frise. */
+    font-style: italic; /* Souligne le sous-titre pour le distinguer. */
+    font-weight: lighter; /* Allège le sous-titre pour un effet visuel plus subtil. */
+    opacity: 0.85; /* Rend le titre légèrement transparent pour un effet visuel. */
+}
+
+.timeline { /* Cible la liste ordonnée qui contient les étapes. */
+    position: relative; /* Sert de repère de positionnement à la ligne centrale. */
+    display: grid; /* Dispose les étapes dans une grille horizontale. */
+    grid-template-columns: repeat(6, minmax(0, 1fr)); /* Crée une colonne de même largeur pour chacune des six dates. */
+    margin: 0; /* Retire la marge par défaut de la liste. */
+    padding: 0; /* Retire le retrait par défaut de la liste. */
+    list-style: none; /* Masque les numéros automatiques de la liste. */
+} 
+
+.timeline::before { /* Crée la ligne horizontale derrière les étapes. */
+    position: absolute; /* Positionne la ligne par rapport à la liste. */
+    top: 50%; /* Place la ligne à mi-hauteur de la frise. */
+    right: 0; /* Prolonge la ligne jusqu'au bord droit. */
+    left: 0; /* Prolonge la ligne depuis le bord gauche. */
+    height: 5px; /* Définit l'épaisseur de la ligne. */
+    background: #fd0000; /* Colore la ligne en rouge. */
+    content: ""; /* Rend visible cet élément décoratif. */
+} 
+
+.timeline_event { /* Cible chaque étape individuelle de la frise. */
+    position: relative; /* Sert de repère au point, au trait et à la carte. */
+    min-width: 0; /* Autorise la colonne à rétrécir sans déborder. */
+    height: 34rem; /* Réserve la hauteur pour les cartes au-dessus et au-dessous. */
+} 
+
+.timeline_marker { /* Cible le point qui marque la date sur la ligne. */
+    position: absolute; /* Positionne le point par rapport à son étape. */
+    z-index: 1; /* Place le point devant la ligne horizontale. */
+    top: 50%; /* Aligne le centre du point sur la ligne horizontale. */
+    left: 50%; /* Centre le point dans la colonne de l'étape. */
+    width: 1rem; /* Définit la largeur du point. */
+    height: 1rem; /* Définit la hauteur du point. */
+    transform: translate(-50%, -50%); /* Centre précisément le point sur ses coordonnées. */
+    border: 3px solid #ffffff; /* Ajoute un contour blanc au point. */
+    border-radius: 50%; /* Arrondit le point pour former un cercle. */
+    background: #fd0000; /* Remplit le point en rouge. */
+} 
+
+.timeline_connector { /* Cible le trait vertical entre le point et la carte. */
+    position: absolute; /* Positionne le trait par rapport à son étape. */
+    left: 50%; /* Centre le trait dans la colonne. */
+    width: 2px; /* Définit l'épaisseur du trait. */
+    transform: translateX(-50%); /* Centre précisément le trait sur sa position. */
+    background: #fd0000; /* Colore le trait en rouge. */
+} 
+
+.timeline_event_top .timeline_connector { /* Cible le trait d'une étape placée au-dessus. */
+    top: calc(50% - 4rem); /* Allonge le trait entre la carte supérieure et le point. */
+    bottom: 50%; /* Termine le trait au centre du point. */
+} 
+
+.timeline_event_bottom .timeline_connector { /* Cible le trait d'une étape placée au-dessous. */
+    top: 50%; /* Commence le trait au centre du point. */
+    bottom: calc(50% - 4rem); /* Allonge le trait entre le point et la carte inférieure. */
+} 
+
+.timeline_card { /* Cible la carte contenant la date et son explication. */
+    position: absolute; /* Permet de placer la carte au-dessus ou au-dessous du point. */
+    left: 50%; /* Centre la carte sur le point de son étape. */
+    width: 120%; /* Utilise aussi une partie de l'espace laissé par les étapes voisines. */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur de la carte. */
+    padding: 1rem; /* Ajoute de l'espace entre le texte et le bord de la carte. */
+    border: 1px solid #fd0000; /* Dessine une bordure rouge autour de la carte. */
+    transform: translateX(-50%) ; /* Centre précisément la carte autour du point */
+    border-radius: 8px; /* Arrondit les coins de la carte. */
+    background: #1f1f1f; /* Donne un fond sombre à la carte. */
+} 
+
+.timeline_card:hover { /* Cible l'étape survolée par le pointeur. */
+    transform: translateX(-50%) scale(1.20); /* Centre précisément la carte autour du point et agrandit légèrement l'étape au survol */
+
+} 
+
+.timeline_event_top .timeline_card { /* Cible la carte d'une étape placée au-dessus. */
+    bottom: calc(50% + 4rem); /* Place la carte au-dessus du point, au bout du trait allongé. */
+    text-align: left; /* Aligne son texte à gauche. */
+} 
+
+.timeline_event_bottom .timeline_card { /* Cible la carte d'une étape placée au-dessous. */
+    top: calc(50% + 4rem); /* Place la carte sous le point, au bout du trait allongé. */
+    text-align: right; /* Aligne son texte à droite. */
+} 
+
+.timeline_card time { /* Cible la date sémantique affichée dans chaque carte. */
+    display: block; /* Place la date sur sa propre ligne. */
+    margin-bottom: 0.5rem; /* Sépare la date de son texte explicatif. */
+    color: #ff5252; /* Affiche la date en rouge clair. */
+    font-size: 1.25rem; /* Agrandit la date par rapport au texte explicatif. */
+    font-weight: bold; /* Met la date en gras. */
+} 
+
+.timeline_card p { /* Cible le texte explicatif de chaque carte. */
+    margin: 0; /* Retire la marge par défaut du paragraphe. */
+    line-height: 1.2; /* Améliore la lisibilité en espaçant les lignes. */
+    text-align: center; /* Centre le texte à l'intérieur de la carte. */
+} 
+
+@media (max-width: 1100px) { /* Empile les cartes avant que les six colonnes ne deviennent trop étroites. */
+    .timeline { /* Cible la liste des étapes sur écran plus étroit. */
+        display: block; /* Empile les étapes verticalement. */
+        padding-left: 2rem; /* Réserve une marge à gauche pour la ligne verticale. */
+    } /* Termine la disposition verticale de la liste. */
+
+    .timeline::before { /* Transforme la ligne horizontale en ligne verticale. */
+        top: 0; /* Commence la ligne au début de la liste. */
+        right: auto; /* Annule le bord droit de la version horizontale. */
+        bottom: 0; /* Prolonge la ligne jusqu'à la fin de la liste. */
+        left: 0.45rem; /* Positionne la ligne à gauche des cartes. */
+        width: 3px; /* Définit l'épaisseur de la ligne verticale. */
+        height: auto; /* Laisse la ligne suivre la hauteur de la liste. */
+    } /* Termine l'adaptation de la ligne. */
+
+    .timeline_event { /* Cible chaque étape dans la présentation verticale. */
+        height: auto; /* Adapte la hauteur de l'étape à sa carte. */
+        margin-bottom: 1.5rem; /* Sépare les cartes successives. */
+        padding-left: 1rem; /* Décale les cartes pour laisser place à la ligne et aux points. */
+    } /* Termine l'adaptation des étapes. */
+
+    .timeline_event:last-child { /* Cible la dernière étape de la frise. */
+        margin-bottom: 0; /* Évite un espace inutile sous la dernière carte. */
+    } /* Termine l'ajustement de la dernière étape. */
+
+    .timeline_marker { /* Cible les points de la frise verticale. */
+        top: 1.4rem; /* Place chaque point près du début de sa carte. */
+        left: -1.55rem; /* Aligne chaque point sur la ligne verticale. */
+        width: 0.9rem; /* Réduit la largeur des points sur petit écran. */
+        height: 0.9rem; /* Réduit la hauteur des points sur petit écran. */
+    } /* Termine l'adaptation des points. */
+
+    .timeline_connector { /* Cible les traits reliant les points aux cartes. */
+        display: none; /* Les cartes suivent déjà les points dans la disposition verticale. */
+    } /* Termine la désactivation des traits. */
+
+    .timeline_card, /* Cible toutes les cartes sur écran plus étroit. */
+    .timeline_event_top .timeline_card, /* Cible aussi les cartes du haut. */
+    .timeline_event_bottom .timeline_card { /* Cible aussi les cartes du bas. */
+        position: static; /* Replace chaque carte dans le flux normal de la page. */
+        width: auto; /* Utilise toute la largeur disponible au lieu de 180 %. */
+        transform: none; /* Annule le centrage utilisé pour la frise horizontale. */
+        text-align: left; /* Aligne tous les textes à gauche. */
+    } /* Termine l'adaptation des cartes. */
+} 
+
+/* FIN DE LA FRISE CHRONOLOGIQUE */
+
+/* ___________________________________________________________ */
+
+/* DEBUT DE LA SECTION VIDEO YOUTUBE */
+
+.video-section { /* Encadre la section de la vidéo YouTube. */
+    padding: 2rem 15% 1rem; /* Ajoute de l'espace autour de la vidéo. */
+    height: auto; /* Assure que la section prend toute la hauteur disponible. */
+    color: #ffffff; /* Affiche le texte de la section en blanc. */
+}
+
+.video-section h2 { /* Cible le titre de la vidéo. */
+    margin: 0 0 1.5rem; /* Sépare le titre du lecteur vidéo. */
+    font-size: 1.6rem; /* Définit la taille du titre. */
+    text-align: center; /* Centre le titre au-dessus du lecteur. */
+    text-decoration: underline; /* Souligne le titre pour le distinguer. */
+} 
+
+.video-container { /* Cible le conteneur adaptatif du lecteur. */
+    position: relative; /* Sert de repère au lecteur intégré. */
+    width: 100%; /* Utilise toute la largeur disponible. */
+    aspect-ratio: 16 / 9; /* Garde le format vidéo 16:9 sur toutes les tailles d'écran. */
+    overflow: hidden; /* Empêche le lecteur de dépasser des coins arrondis. */
+    border: 1px solid #fd0000; /* Ajoute une bordure rouge assortie à la frise. */
+    border-radius: 8px; /* Arrondit les coins du lecteur. */
+    background: #1f1f1f; /* Affiche un fond sombre autour ou derrière le lecteur. */
+}
+
+.video-container iframe { /* Cible le lecteur YouTube intégré. */
+    position: absolute; /* Étire le lecteur dans son conteneur. */
+    inset: 0; /* Aligne les quatre bords du lecteur sur le conteneur. */
+    width: 100%; /* Remplit toute la largeur du conteneur. */
+    height: 100%; /* Remplit toute la hauteur du conteneur. */
+    border: 0; /* Retire la bordure native de l'iframe. */
+}
+
+.Fullscreen { /* Cible le texte d'instruction pour le plein écran. */
+    margin-top: 1rem; /* Sépare le texte du lecteur vidéo. */
+    color: white; /* Affiche le sous-titre en blanc. */
+    font-size: 1.3rem; /* Agrandit le sous-titre. */
+    text-align: center; /* Centre le sous-titre au-dessus de la frise. */
+    font-style: italic; /* Souligne le sous-titre pour le distinguer. */
+    font-weight: lighter; /* Allège le sous-titre pour un effet visuel plus subtil. */
+    opacity: 0.85; /* Rend le titre légèrement transparent pour un effet visuel. */
+}
+
+/* FIN DE LA SECTION VIDEO YOUTUBE */
+
+/* ____________________________________________________________ */
+
+/* DEBUT DE LA SECTION LEXIQUE */
+
+.keyTerms-section { /* Encadre le tableau des termes clés. */
+    padding: 1rem 10% 5rem; /* Ajoute de l'espace autour du tableau. */
+    color: #ffffff; /* Affiche le texte en blanc sur le fond sombre. */
+} 
+
+.keyTerms-section h2 { /* Cible le titre du tableau. */
+    margin: 0 0 2rem; /* Sépare le titre du tableau. */
+    text-align: center; /* Centre le titre au-dessus du tableau. */
+    text-decoration: underline; /* Souligne le titre pour le distinguer. */
+} 
+
+.keyTerms-table-container { /* Rend le tableau défilable horizontalement sur les petits écrans. */
+    overflow-x: auto; /* Évite que le tableau déborde de la page sur mobile. */
+} 
+
+.keyTerms-table { /* Cible le tableau du lexique. */
+    width: 100%; /* Étire le tableau dans l'espace disponible. */
+    border-collapse: collapse; /* Fusionne les bordures des cellules. */
+    background: #1f1f1f; /* Donne un fond sombre aux cellules. */
+} 
+
+.keyTerms-table th,
+.keyTerms-table td { /* Cible les en-têtes et les cellules du lexique. */
+    padding: 0.8rem 1rem; /* Ajoute de l'espace autour du contenu des cellules. */
+    border: 1px solid #fd0000; /* Sépare visuellement les cellules avec une bordure rouge. */
+    text-align: center; /* Centre le texte dans les cellules. */
+    vertical-align: top; /* Aligne le contenu en haut des cellules. */
+    font-size: 1.3rem;
+} 
+
+.keyTerms-table thead th { /* Cible les en-têtes de colonnes. */
+    background: #292929; /* Distingue la ligne des en-têtes du reste du tableau. */
+} 
+
+
+/* FIN DE LA SECTION LEXIQUE */
+
+/* ____________________________________________________________ */
+
+/* DEBUT DE LA SECTION PALMARÈS */
+
+.palmares-section {
+    padding: 1rem 5% 5rem; /* Aère la section et la sépare du pied de page. */
+    color: #ffffff; /* Assure le contraste du texte sur le fond sombre. */
+}
+
+.palmares-section h2 {
+    margin: 0 0 2rem; /* Sépare le titre des tableaux. */
+    text-align: center; /* Centre le titre de la section. */
+}
+
+.palmares-slide-Btn {
+    position: absolute; /* Retire les radios du flux de la page. */
+    width: 1px; /* Les garde accessibles au clavier sans les afficher. */
+    height: 1px; /* Réduit leur zone visible au minimum. */
+    margin: -1px; /* Évite qu'ils occupent de l'espace. */
+    overflow: hidden; /* Masque le contenu qui dépasse. */
+    clip: rect(0, 0, 0, 0); /* Cache visuellement les radios. */
+    white-space: nowrap; /* Empêche le libellé de créer une ligne visible. */
+}
+
+.palmares-slide {
+    display: none; /* Masque les tableaux inactifs. */
+}
+
+#palmares-slide-1:checked ~ .palmares-slides .palmares-slide--1,
+#palmares-slide-2:checked ~ .palmares-slides .palmares-slide--2,
+#palmares-slide-3:checked ~ .palmares-slides .palmares-slide--3 {
+    display: block; /* Affiche le tableau choisi. */
+}
+
+.palmares-table-container {
+    overflow-x: auto; /* Permet de faire défiler le tableau sur petit écran. */
+    border-radius: 8px; /* Arrondit les coins du conteneur. */
+}
+
+.palmares-table {
+    width: 100%; /* Étend le tableau sur toute la largeur disponible. */
+    min-width: 760px; /* Préserve la lisibilité des colonnes étroites. */
+    border-collapse: collapse; /* Fusionne les bordures des cellules. */
+    background: #1f1f1f; /* Distingue le tableau du fond de page. */
+}
+
+.palmares-table caption {
+    padding: 1rem; /* Ajoute de l'espace autour du titre du tableau. */
+    border: 1px solid #fd0000; /* Encadre le titre en rouge. */
+    border-bottom: 0; /* Évite une double bordure avec le tableau. */
+    background: #292929; /* Différencie visuellement le titre. */
+    font-size: 1.1rem; /* Met légèrement en valeur le titre. */
+    font-weight: bold; /* Renforce le titre du tableau. */
+}
+
+.palmares-table th,
+.palmares-table td {
+    padding: 0.8rem 1rem; /* Aère le contenu de chaque cellule. */
+    border: 1px solid #fd0000; /* Sépare les cellules avec une bordure rouge. */
+    text-align: center; /* Centre le contenu horizontalement. */
+    vertical-align: middle; /* Centre le contenu verticalement. */
+}
+
+.palmares-table thead th {
+    background: #292929; /* Distingue les en-têtes des données. */
+}
+
+.palmares-controls {
+    position: relative; /* Sert de repère aux points de navigation. */
+    display: flex; /* Aligne les commandes sur une même ligne. */
+    align-items: center; /* Centre les commandes verticalement. */
+    min-height: 2.75rem; /* Réserve la hauteur nécessaire aux commandes. */
+    margin-top: 1rem; /* Sépare les commandes du tableau. */
+}
+
+.palmares-arrows {
+    width: 100%; /* Étend les flèches sur toute la largeur disponible. */
+}
+
+.palmares-arrow-pair {
+    display: none; /* Masque les paires de flèches inactives. */
+    justify-content: space-between; /* Place les flèches aux deux extrémités. */
+}
+
+/* Les paires sont rangées dans le même ordre que les diapositives. */
+#palmares-slide-1:checked ~ .palmares-controls .palmares-arrow-pair:nth-child(1),
+#palmares-slide-2:checked ~ .palmares-controls .palmares-arrow-pair:nth-child(2),
+#palmares-slide-3:checked ~ .palmares-controls .palmares-arrow-pair:nth-child(3) {
+    display: flex; /* Affiche les flèches du tableau actif. */
+}
+
+.palmares-arrow {
+    display: inline-flex; /* Aligne le symbole au centre de la flèche. */
+    width: 2.5rem; /* Définit la largeur de chaque flèche. */
+    height: 2.5rem; /* Définit la hauteur de chaque flèche. */
+    align-items: center; /* Centre le symbole verticalement. */
+    justify-content: center; /* Centre le symbole horizontalement. */
+    border: 1px solid #fd0000; /* Encadre la flèche en rouge. */
+    color: #ffffff; /* Rend le symbole visible sur le fond sombre. */
+    font-size: 1.5rem; /* Agrandit le symbole de navigation. */
+}
+
+.palmares-arrow:hover {
+    background: #fd0000; /* Signale visuellement le survol de la flèche. */
+}
+
+.palmares-dots {
+    position: absolute; /* Superpose les points au centre des commandes. */
+    left: 50%; /* Place le bord gauche des points au milieu du conteneur. */
+    display: flex; /* Aligne les points horizontalement. */
+    gap: 0.75rem; /* Sépare les points les uns des autres. */
+    transform: translateX(-50%); /* Centre précisément le groupe de points. */
+}
+
+.palmares-dot {
+    display: block; /* Permet de donner une taille aux points cliquables. */
+    width: 0.75rem; /* Définit la largeur de chaque point. */
+    height: 0.75rem; /* Définit la hauteur de chaque point. */
+    border: 2px solid #ffffff; /* Dessine le contour du point. */
+    background: #555555; /* Différencie les points inactifs. */
+    transition: background-color 0.2s ease, transform 0.2s ease; /* Adoucit le changement d'état. */
+}
+
+.palmares-arrow,
+.palmares-dot {
+    cursor: pointer; /* Indique que l'élément est interactif. */
+    border-radius: 50%; /* Arrondit les flèches et les points. */
+}
+
+#palmares-slide-1:checked ~ .palmares-controls .palmares-dot[for="palmares-slide-1"],
+#palmares-slide-2:checked ~ .palmares-controls .palmares-dot[for="palmares-slide-2"],
+#palmares-slide-3:checked ~ .palmares-controls .palmares-dot[for="palmares-slide-3"] {
+    transform: scale(1.2); /* Agrandit le point du tableau sélectionné. */
+    border-color: #fd0000; /* Colore son contour en rouge. */
+    background: #fd0000; /* Colore le point actif en rouge. */
+}
+
+#palmares-slide-1:focus-visible ~ .palmares-controls .palmares-dot[for="palmares-slide-1"],
+#palmares-slide-2:focus-visible ~ .palmares-controls .palmares-dot[for="palmares-slide-2"],
+#palmares-slide-3:focus-visible ~ .palmares-controls .palmares-dot[for="palmares-slide-3"] {
+    outline: 2px solid #ffffff; /* Rend visible le focus clavier. */
+    outline-offset: 4px; /* Éloigne le contour du point pour le distinguer. */
+}
+
+.palmares-table tbody tr:hover {
+    background: #353535; /* Met en évidence la ligne survolée. */
+}
+
+.palmares-table td:hover {
+    color: #ff5252; /* Change la couleur de la cellule survolée. */
+    transform: scale(1.2); /* Agrandit légèrement la cellule survolée. */
+}
+
+/* SECTION PHOTO DRIVERS */
+
+.current-drivers-section {
+    padding: 1rem 5% 5rem; /* Aère la section et la sépare du pied de page. */
+    color: #ffffff; /* Assure le contraste du texte sur le fond sombre. */
+}
+
+.current-drivers-section h2 {
+    margin: 0 0 2rem; /* Sépare le titre des cartes de pilotes. */
+    text-align: center; /* Centre le titre de la section. */
+}
+
+.current-drivers-grid {
+    display: grid; /* Dispose les cartes dans une grille adaptable. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); /* Adapte le nombre de colonnes à la largeur disponible. */
+    gap: 1rem; /* Sépare les cartes horizontalement et verticalement. */
+}
+
+.current-driver-card {
+    margin: 0; /* Retire la marge par défaut des figures. */
+    padding: 0.75rem; /* Ajoute de l'espace autour de la photo et de son nom. */
+    border: 1px solid #fd0000; /* Encadre la carte en rouge. */
+    border-radius: 8px; /* Arrondit les coins de la carte. */
+    background: #1f1f1f; /* Détache la carte du fond de page. */
+    text-align: center; /* Centre le nom du pilote. */
+}
+
+.current-driver-photo {
+    display: grid; /* Centre le texte de remplacement ou la photo. */
+    place-items: center; /* Centre le contenu horizontalement et verticalement. */
+    overflow: hidden; /* Coupe les parties de la photo qui dépassent du cadre. */
+    aspect-ratio: 3 / 4; /* Donne au cadre un format vertical adapté aux portraits. */
+    cursor: pointer; /* Indique que la photo peut être agrandie. */
+    border: 2px dashed #fd0000; /* Signale l'emplacement où ajouter une photo. */
+    border-radius: 6px; /* Arrondit les coins du cadre photo. */
+    background: #292929; /* Affiche un fond sombre derrière la photo. */
+    color: #cccccc; /* Rend lisible le texte de remplacement. */
+}
+
+.current-driver-photo img {
+    width: 100%; /* Étend la photo sur toute la largeur du cadre. */
+    height: 100%; /* Étend la photo sur toute la hauteur du cadre. */
+    object-fit: cover; /* Recadre la photo sans la déformer. */
+}
+
+.current-driver-card figcaption {
+    margin-top: 0.75rem; /* Sépare le nom du pilote de sa photo. */
+    font-weight: bold; /* Met en évidence le nom du pilote. */
+}
+
+/* FIN DE LA SECTION PALMARÈS */
+
+/* ____________________________________________________________ */
+
+/* DEBUT DE LA SECTION CONTAINER */
+
+.rule-section {
+    display: flex; /* Place le texte et l'image côte à côte. */
+    align-items: center; /* Aligne les deux contenus verticalement. */
+    gap: 1.5rem; /* Sépare le texte de l'image. */
+    margin: 3rem 5rem; /* Espace chaque bloc des autres contenus. */
+    text-align: left; /* Aligne les paragraphes pour faciliter la lecture. */
+    padding: 2rem; /* Évite que le contenu touche la bordure. */
+    color: #ffffff; /* Assure le contraste des paragraphes. */
+    border: dashed rgba(253, 0, 0, 0.4) 8px; /* Encadre chaque thème avec un trait rouge discret. */
+    border-radius: 20px; /* Arrondit les coins du bloc de règle. */
+    background-color: #333333; /* Sépare visuellement le bloc du fond de page. */
+}
+
+.rule-section p {
+    flex: 1; /* Laisse le texte occuper l'espace restant. */
+    margin: 0; /* Retire la marge par défaut du paragraphe. */
+    line-height: 1.5; /* Aère les lignes du texte explicatif. */
+    font-size: 1.3rem; /* Maintient une taille lisible. */
+    padding-top: 2rem; /* Éloigne le texte du haut du bloc. */
+    padding-bottom: 2rem; /* Éloigne le texte du bas du bloc. */
+    padding-left: 1.5rem; /* Décale le texte de la bordure intérieure. */
+}
+
+.rule-section img {
+    width: 500px; /* Définit la largeur de référence des illustrations. */
+    height: auto; /* Conserve les proportions de chaque image. */
+    max-width: 400px; /* Empêche l'image de dépasser sa largeur maximale. */
+    border: solid #fd0000 2px; /* Relie visuellement l'image au thème du site. */
+    border-radius: 5%; /* Arrondit légèrement les coins de l'image. */
+}
+
+.rule-section.imgToRight {
+    flex-direction: row; /* Place l'image à droite du texte. */
+}
+
+.rule-section.imgToLeft {
+    flex-direction: row-reverse; /* Inverse l'ordre pour placer l'image à gauche. */
+}
+
+/* FIN DE LA SECTION CONTAINER */
+
+/* ____________________________________________________________ */
+
+
+/* DEBUT DE LA LIGHTBOX */
+
+.lightbox {
+    display: none; /* Cache l'image agrandie tant qu'elle n'est pas sélectionnée. */
+}
+
+.lightbox:target {
+    position: fixed; /* Affiche la lightbox par-dessus la page. */
+    inset: 0; /* Étend le fond sur toute la fenêtre. */
+    z-index: 1000; /* Place la lightbox au-dessus du reste du contenu. */
+    display: flex; /* Centre l'image dans la fenêtre. */
+    align-items: center; /* Centre l'image verticalement. */
+    justify-content: center; /* Centre l'image horizontalement. */
+    padding: 3rem; /* Garde un espace entre l'image et les bords de l'écran. */
+    background: rgba(0, 0, 0, 0.85); /* Assombrit la page derrière l'image. */
+}
+
+.lightbox_fond {
+    position: absolute; /* Place le lien de fermeture sous l'image. */
+    inset: 0; /* Rend toute la zone autour de l'image cliquable pour fermer. */
+}
+
+.lightbox img {
+    position: relative; /* Permet de placer l'image devant le fond cliquable. */
+    z-index: 1; /* Garde l'image au-dessus du lien de fermeture du fond. */
+    width: auto; /* Conserve la largeur naturelle de l'image. */
+    max-width: 90vw; /* Empêche l'image de dépasser de l'écran en largeur. */
+    max-height: 90vh; /* Empêche l'image de dépasser de l'écran en hauteur. */
+    object-fit: contain; /* Affiche l'image entière sans la déformer. */
+}
+
+.lightbox_fermer {
+    position: absolute; /* Place la croix indépendamment de l'image. */
+    top: 1rem; /* Positionne la croix près du bord supérieur. */
+    right: 1.5rem; /* Positionne la croix près du bord droit. */
+    z-index: 2; /* Affiche la croix au-dessus de l'image et du fond. */
+    color: white; /* Rend la croix visible sur le fond sombre. */
+    font-size: 2.5rem; /* Agrandit la croix pour faciliter le clic. */
+    text-decoration: none; /* Retire le soulignement du lien. */
+}
+
+/* FIN DE LA LIGHTBOX */
+
+/* ____________________________________________________________ */
+
+/* DEBUT DE LA SECTION HISTOIRE */
+
+.history-table {
+    width: 100%; /* Étend les deux colonnes sur la largeur disponible. */
+    margin: 2rem; /* Sépare le tableau du texte qui le précède et le suit. */
+    table-layout: fixed; /* Stabilise les largeurs des colonnes récit et média. */
+    background: transparent; /* Laisse apparaître le fond de la page. */
+    border: 0; /* Retire le cadre natif du tableau de mise en page. */
+}
+
+.history-table td {
+    padding: 1rem; /* Sépare le contenu des colonnes. */
+    border: 0; /* Évite les séparateurs entre le récit et la vidéo. */
+    vertical-align: center; /* Valeur non valide ici, ignorée par les navigateurs. */
+}
+
+.history-text {
+    width: 35%; /* Réserve une part de la largeur au récit. */
+    padding-right: 2.5rem; /* Sépare le texte du lecteur vidéo. */
+}
+
+.history-text .dev-history {
+    column-count: 1; /* Garde le récit sur une seule colonne de lecture. */
+}
+
+.history-media {
+    align-items: center; /* Sans effet tant que la cellule n'est pas flex ou grille. */
+    width: 42%; /* Réserve la largeur nécessaire au lecteur. */
+}
+
+.history-video {
+    display: block; /* Évite l'espace de ligne sous le lecteur. */
+    margin: 1rem; /* Sépare le lecteur des bords de sa cellule. */
+    width: 90%; /* Laisse une marge latérale dans la cellule vidéo. */
+    height: auto; /* Conserve le rapport défini par aspect-ratio. */
+    aspect-ratio: 16 / 9; /* Garde le format standard d'une vidéo. */
+    border: 0; /* Retire le cadre par défaut de l'iframe. */
+}
