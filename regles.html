@@ -8,190 +8,179 @@
     <title>Règles - F1Hub</title>
 </head>
 
-<body id="top-p2">
+<body id="haut">
 
     <header>
-        <img src="./style/images/F1Mercedes-AMG.gif" alt="GIFF1">
+        <img src="./style/images/F1Mercedes-AMG.gif" alt="Voiture de Formule 1" class="banniere">
+        <img src="./style/images/favicon.png" alt="Logo F1Hub" class="logo">
         <h1>Bienvenue sur F1Hub</h1>
-        <img class="Logo" src="./style/images/favicon.png" alt="Logo F1Hub">
 
-        <!-- Envoie le texte saisi à la recherche Google via le paramètre q. -->
-        <form class="google-search" action="https://www.google.com/search" method="get" role="search">
-            <div class="google-search-bar">
-                <input type="search" name="q" placeholder="Recherche Google..." aria-label="Recherche Google" required>
-                <button type="submit" aria-label="Lancer la recherche Google"> 🔍 </button>
+        <form class="recherche-google" action="https://www.google.com/search" method="get">
+            <div class="recherche-barre">
+                <input type="search" name="q" placeholder="Recherche Google..." required>
+                <button type="submit" title="Lancer la recherche">🔍</button>
             </div>
         </form>
-        
+
         <nav>
             <ul>
-                <li><a href="index.html" class="BtnA">Accueil</a></li>
-                <li><a href="regles.html" class="BtnR" aria-current="page">Règles</a></li>
-                <li><a href="palmares.html" class="BtnP">Palmarès</a></li>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="regles.html" class="actif">Règles</a></li>
+                <li><a href="palmares.html">Palmarès</a></li>
             </ul>
         </nav>
     </header>
 
-    <img src="./style/images/Damier.png" alt="damier" class="damier">
+    <img src="./style/images/Damier.png" alt="Drapeau à damier" class="damier">
 
-    <!-- Chaque section associe un thème des règles à une vignette agrandissable. -->
-    <div class="rule-section imgToRight">
+    <!-- Règle 1 : image à droite -->
+    <section class="regle">
         <p>
             1. Le déroulement d'un week-end de Grand Prix
             Un week-end standard de F1 s'étale généralement sur <strong>trois jours, du vendredi au dimanche.</strong> Le vendredi est consacré aux essais libres <strong>(les pilotes découvrent la piste et règlent leur monoplace)</strong>,
-            le samedi matin ou midi sert de répétition, mais c’est surtout le samedi après-midi qu’a lieu la séance de qualifications. Cette séance est cruciale : elle se divise en trois phases éliminatoires 
-            (Q1, Q2, Q3) pour <strong>déterminer l'ordre de la grille de départ du dimanche</strong> (la fameuse pole position pour le plus rapide). Certains week-ends intègrent aussi un format Sprint (une mini-course plus 
-            courte le samedi sans arrêt aux stands), ce qui bouscule un peu le planning et offre des points bonus. <i><i>(photo ci-contre cliquable)</i></i>
+            le samedi matin ou midi sert de répétition, mais c’est surtout le samedi après-midi qu’a lieu la séance de qualifications. Cette séance est cruciale : elle se divise en trois phases éliminatoires
+            (Q1, Q2, Q3) pour <strong>déterminer l'ordre de la grille de départ du dimanche</strong> (la fameuse pole position pour le plus rapide). Certains week-ends intègrent aussi un format Sprint (une mini-course plus
+            courte le samedi sans arrêt aux stands), ce qui bouscule un peu le planning et offre des points bonus. <i>(photo ci-contre cliquable)</i>
         </p>
-       
-        <!-- Le lien active la popup correspondante grâce à son fragment d'URL. -->
+
         <a class="photo-miniature" id="photo-calendrier" href="#zoom-calendrier">
-            <img src="./style/images/Calendrier-F1-2026-819x1024-_1_.png"
-                 alt="Calendrier des Grands Prix" class="GPweekend">
+            <img src="./style/images/Calendrier-F1-2026-819x1024-_1_.png" alt="Calendrier des Grands Prix">
         </a>
 
-        <!-- La popup ciblée par le lien reste cachée jusqu'à son activation. -->
+        <!-- Popup d'agrandissement sans JavaScript (grâce à :target en CSS) -->
         <div class="popup" id="zoom-calendrier">
-            <a class="popup_fond" href="#photo-calendrier" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-calendrier"></a>
             <img src="./style/images/Calendrier-F1-2026-819x1024-_1_.png" alt="Calendrier des Grands Prix agrandi">
-            <a class="popup_fermer" href="#photo-calendrier" aria-label="Fermer">&times;</a> <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-calendrier">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <!-- La classe imgToLeft inverse l'ordre visuel du texte et de l'image. -->
-    <div class="rule-section imgToLeft">
+    <!-- Règle 2 : image à gauche -->
+    <section class="regle regle-inverse">
         <p>
             2. Le système de points : pilotes vs constructeurs
-            Le championnat du monde se joue sur deux tableaux distincts qui partagent la même grille. D'un côté, <strong>le championnat des pilotes</strong> couronne celui qui accumule le plus de points à la fin de la saison. De l'autre, 
-            <strong>le championnat des constructeurs</strong> récompense l'écurie (l'équipe qui fabrique les deux voitures) en additionnant les points de ses deux pilotes. C'est ce second classement qui intéresse le plus les patrons d'équipe, 
-            car il <strong>détermine la répartition des (gigantesques) revenus financiers versés par la F1.</strong> Le barème de la course du dimanche est impitoyable pour les retardataires et ne récompense que les 10 premiers : <strong>25 points pour 
+            Le championnat du monde se joue sur deux tableaux distincts qui partagent la même grille. D'un côté, <strong>le championnat des pilotes</strong> couronne celui qui accumule le plus de points à la fin de la saison. De l'autre,
+            <strong>le championnat des constructeurs</strong> récompense l'écurie (l'équipe qui fabrique les deux voitures) en additionnant les points de ses deux pilotes. C'est ce second classement qui intéresse le plus les patrons d'équipe,
+            car il <strong>détermine la répartition des (gigantesques) revenus financiers versés par la F1.</strong> Le barème de la course du dimanche est impitoyable pour les retardataires et ne récompense que les 10 premiers : <strong>25 points pour
             le 1er, 18 pour le 2e, 15 pour le 3e</strong>, puis 12, 10, 8, 6, 4, 2 et enfin 1 petit point pour le 10e. <i>(photo ci-contre cliquable)</i>
         </p>
 
-         <!-- Illustration du barème de points ; le lien ouvre sa version agrandie. -->
-         <a class="photo-miniature" id="photo-score" href="#zoom-TableScore">
-            <img src="./style/images/TableScore.png" alt="Tableau des points" class="TableScore">
+        <a class="photo-miniature" id="photo-score" href="#zoom-score">
+            <img src="./style/images/TableScore.png" alt="Tableau des points">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
-        <div class="popup" id="zoom-TableScore">
-            <a class="popup_fond" href="#photo-score" aria-label="Fermer l'image agrandie"></a>
+        <div class="popup" id="zoom-score">
+            <a class="popup-fond" href="#photo-score"></a>
             <img src="./style/images/TableScore.png" alt="Tableau des points agrandi">
-            <a class="popup_fermer" href="#photo-score" aria-label="Fermer">&times;</a> <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-score">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <div class="rule-section imgToRight">
+    <!-- Règle 3 : image à droite -->
+    <section class="regle">
         <p>
             3. Les arrêts aux stands et la tyrannie des pneus
-            Une course de F1 est un immense match d'échecs tactique où les équipes doivent obligatoirement utiliser <strong>au moins deux types de gommes différents</strong>, obligeant à passer par les stands (pit lane). Pour s'y retrouver, 
-            Pirelli attribue des couleurs aux flancs : les <strong>blancs</strong> (durs, résistants mais lents), les <strong>jaunes </strong>(mediums, le bon compromis) et les <strong>rouges</strong> (tendres, ultra-rapides mais éphémères), sans oublier les <strong>verts</strong> (intermédiaires) 
+            Une course de F1 est un immense match d'échecs tactique où les équipes doivent obligatoirement utiliser <strong>au moins deux types de gommes différents</strong>, obligeant à passer par les stands (pit lane). Pour s'y retrouver,
+            Pirelli attribue des couleurs aux flancs : les <strong>blancs</strong> (durs, résistants mais lents), les <strong>jaunes</strong> (mediums, le bon compromis) et les <strong>rouges</strong> (tendres, ultra-rapides mais éphémères), sans oublier les <strong>verts</strong> (intermédiaires)
             et les <strong>bleus</strong> (pluie extrême). Changer quatre roues en moins de 2,5 secondes et chausser la bonne couleur au bon moment fait toute la différence entre la victoire et l'anonymat. <i>(photo ci-contre cliquable)</i>
         </p>
 
-        <!-- Le fragment cible la version agrandie de la même image. -->
         <a class="photo-miniature" id="photo-pneus" href="#zoom-pneus">
-            <img src="./style/images/PneuColor.jpg" alt="pneus" class="pneus">
+            <img src="./style/images/PneuColor.jpg" alt="Couleurs des pneus Pirelli">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
         <div class="popup" id="zoom-pneus">
-            <a class="popup_fond" href="#photo-pneus" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-pneus"></a>
             <img src="./style/images/PneuColor.jpg" alt="Pneus de Formule 1 agrandis">
-            <a class="popup_fermer" href="#photo-pneus" aria-label="Fermer">&times;</a> <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-pneus">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <div class="rule-section imgToLeft">
+    <!-- Règle 4 : image à gauche -->
+    <section class="regle regle-inverse">
         <p>
             4. Le code de la route du circuit : drapeaux et pénalités
-            Sur la piste, la direction de course veille au grain grâce à un système de drapeaux et de commissaires pointilleux. <strong>Le drapeau jaune indique un danger (interdiction de dépasser), le drapeau bleu prévient un retardataire qu'il doit s'écarter fissa 
-            pour laisser passer les leaders, et le drapeau rouge stoppe net la course suite à un gros accident ou un déluge.</strong> Si un pilote joue aux autos tamponneuses ou gêne un adversaire, il écope de pénalités (5 ou 10 secondes de stop aux stands, ou des reculs sur 
+            Sur la piste, la direction de course veille au grain grâce à un système de drapeaux et de commissaires pointilleux. <strong>Le drapeau jaune indique un danger (interdiction de dépasser), le drapeau bleu prévient un retardataire qu'il doit s'écarter fissa
+            pour laisser passer les leaders, et le drapeau rouge stoppe net la course suite à un gros accident ou un déluge.</strong> Si un pilote joue aux autos tamponneuses ou gêne un adversaire, il écope de pénalités (5 ou 10 secondes de stop aux stands, ou des reculs sur
             la grille). La règle d'or pour les duels : "laisse de la place ou va au tas", une philosophie qui génère bon nombre de polémiques houleuses. <i>(photo ci-contre cliquable)</i>
         </p>
 
-        <!-- Le fragment cible la version agrandie de la même image. -->
         <a class="photo-miniature" id="photo-drapeaux" href="#zoom-drapeaux">
-            <img src="./style/images/DrapeuxExemple.jpg" alt="drapeaux" class="drapeaux">
+            <img src="./style/images/DrapeuxExemple.jpg" alt="Drapeaux de course">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
         <div class="popup" id="zoom-drapeaux">
-            <a class="popup_fond" href="#photo-drapeaux" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-drapeaux"></a>
             <img src="./style/images/DrapeuxExemple.jpg" alt="Drapeaux de course agrandis">
-            <a class="popup_fermer" href="#photo-drapeaux" aria-label="Fermer">&times;</a> <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-drapeaux">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <div class="rule-section imgToRight">
+    <!-- Règle 5 : image à droite -->
+    <section class="regle">
         <p>
             5. L'arme secrète du spectacle : le DRS
-            Pour éviter que les Grands Prix ne se transforment en interminables processions où personne ne peut doubler, la F1 a inventé le <strong>DRS (Drag Reduction System).</strong> C'est un volet mobile sur l'aileron arrière de la voiture. Sa logique est simple : <strong>si un pilote se trouve à moins d'une 
-            seconde d'un autre dans une zone précise du circuit (définie par la FIA), il a le droit d'ouvrir ce volet en ligne droite.</strong> Cela réduit la traînée aérodynamique, offre un surplus de vitesse de pointe salutaire, et permet de tenter un dépassement au freinage suivant. 
+            Pour éviter que les Grands Prix ne se transforment en interminables processions où personne ne peut doubler, la F1 a inventé le <strong>DRS (Drag Reduction System).</strong> C'est un volet mobile sur l'aileron arrière de la voiture. Sa logique est simple : <strong>si un pilote se trouve à moins d'une
+            seconde d'un autre dans une zone précise du circuit (définie par la FIA), il a le droit d'ouvrir ce volet en ligne droite.</strong> Cela réduit la traînée aérodynamique, offre un surplus de vitesse de pointe salutaire, et permet de tenter un dépassement au freinage suivant.
             C'est l'arme reine du spectacle, parfois critiquée car elle rend certains dépassements presque "trop faciles". <i>(photo ci-contre cliquable)</i>
         </p>
 
-        <!-- Le fragment cible la version agrandie de la même image. -->
         <a class="photo-miniature" id="photo-drs" href="#zoom-drs">
-            <img src="./style/images/DRSoN_oFF.png" alt="DRS" class="drs">
+            <img src="./style/images/DRSoN_oFF.png" alt="Fonctionnement du DRS">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
         <div class="popup" id="zoom-drs">
-            <a class="popup_fond" href="#photo-drs" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-drs"></a>
             <img src="./style/images/DRSoN_oFF.png" alt="DRS agrandi">
-            <a class="popup_fermer" href="#photo-drs" aria-label="Fermer">&times;</a>   <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-drs">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <div class="rule-section imgToLeft">
+    <!-- Règle 6 : image à gauche -->
+    <section class="regle regle-inverse">
         <p>
             6. Le lexique et les running gags de la communauté
-            Suivre la F1, c'est aussi intégrer un second degré permanent et un vocabulaire bien à soi. On y croise des expressions consacrées comme « Box, box, box ! » (l'appel radio des stands) ou le mythique « Sbinalla » (popularisé par l'internet pour se moquer des tête-à-queue à répétition de certains pilotes). 
+            Suivre la F1, c'est aussi intégrer un second degré permanent et un vocabulaire bien à soi. On y croise des expressions consacrées comme « Box, box, box ! » (l'appel radio des stands) ou le mythique « Sbinalla » (popularisé par l'internet pour se moquer des tête-à-queue à répétition de certains pilotes).
             Les fans adorent l'autodérision : chanter les louanges de pilotes "chômeurs" ou de stratèges Ferrari dont les choix tactiques relèvent parfois de la divination ratée. Le mème ultime reste d'ailleurs de <strong>blâmer Ferrari pour absolument tout, ou de vénérer Fernando Alonso comme un sorcier intemporel capable de piloter n'importe quel engin à moteur.</strong> <i>(photo ci-contre cliquable)</i>
         </p>
 
-        <!-- Le fragment cible la version agrandie de la même image. -->
         <a class="photo-miniature" id="photo-lexique" href="#zoom-lexique">
-            <img src="./style/images/BananaLeclerc.jpg" alt="lexique" class="lexique">
+            <img src="./style/images/BananaLeclerc.jpg" alt="Mème F1 Charles Leclerc">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
         <div class="popup" id="zoom-lexique">
-            <a class="popup_fond" href="#photo-lexique" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-lexique"></a>
             <img src="./style/images/BananaLeclerc.jpg" alt="Image du lexique agrandie">
-            <a class="popup_fermer" href="#photo-lexique" aria-label="Fermer">&times;</a>  <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-lexique">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <div class="rule-section imgToRight">
+    <!-- Règle 7 : image à droite -->
+    <section class="regle">
         <p>
             7. Le plafond budgétaire (budget cap) et l'équité
-            Longtemps résumée à une <strong>"guerre de portefeuilles"</strong> où les équipes les plus riches <strong>(comme Ferrari, Mercedes ou Red Bull)</strong> achetaient la victoire en dépensant des centaines de millions sans compter, <strong>la F1 a introduit un plafond budgétaire strict.</strong> Désormais, chaque écurie doit respecter une limite financière annuelle pour concevoir et développer sa voiture. 
+            Longtemps résumée à une <strong>"guerre de portefeuilles"</strong> où les équipes les plus riches <strong>(comme Ferrari, Mercedes ou Red Bull)</strong> achetaient la victoire en dépensant des centaines de millions sans compter, <strong>la F1 a introduit un plafond budgétaire strict.</strong> Désormais, chaque écurie doit respecter une limite financière annuelle pour concevoir et développer sa voiture.
             Pour resserrer encore les écarts, le règlement utilise un système de compensation : l'équipe championne du constructeur dispose de moins de temps de développement en soufflerie (pour concevoir l'aérodynamique de la voiture suivante) que l'équipe classée dernière. L'objectif est de niveler les performances et de resserrer la grille au fil des saisons. <i>(photo ci-contre cliquable)</i>
-        
         </p>
-        <!-- Le fragment cible la version agrandie de la même image. -->
+
         <a class="photo-miniature" id="photo-budget" href="#zoom-budget">
-            <img src="./style/images/FIAflag.jpg" alt="budget" class="budget">
+            <img src="./style/images/FIAflag.jpg" alt="Drapeau de la FIA">
         </a>
 
-        <!-- La cible :target affiche cette popup sans JavaScript. -->
         <div class="popup" id="zoom-budget">
-            <a class="popup_fond" href="#photo-budget" aria-label="Fermer l'image agrandie"></a>
+            <a class="popup-fond" href="#photo-budget"></a>
             <img src="./style/images/FIAflag.jpg" alt="Drapeau de la FIA agrandi">
-            <a class="popup_fermer" href="#photo-budget" aria-label="Fermer">&times;</a>    <!-- "&times;" permet de créer un bouton de fermeture pour l'image agrandie -->
+            <a class="popup-fermer" href="#photo-budget">&times;</a>
         </div>
-    </div>
+    </section>
 
-    <!-- Navigation secondaire et lien de retour en haut de page. -->
     <footer>
-        <div class="footer_main">
-            <div class="footer_brand">
-                <a class="footer_logo" href="index.html">F1Hub</a>
+        <div class="footer-contenu">
+            <div class="footer-marque">
+                <a class="footer-logo" href="index.html">F1Hub</a>
                 <p>Votre espace pour découvrir la Formule 1 : son histoire, ses règles et ses champions.</p>
             </div>
-            <nav class="footer_nav" aria-label="Navigation de pied de page">
+            <nav class="footer-nav">
                 <h2>Navigation</h2>
                 <ul>
                     <li><a href="index.html">Accueil</a></li>
@@ -200,9 +189,9 @@
                 </ul>
             </nav>
         </div>
-        <div class="footer_bottom">
+        <div class="footer-bas">
             <p>&copy; 2026 F1Hub. Tous droits réservés.</p>
-            <a href="#top-p2">Retour en haut ↑</a>
+            <a href="#haut">Retour en haut ↑</a>
         </div>
     </footer>
 

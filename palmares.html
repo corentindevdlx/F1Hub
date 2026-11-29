@@ -8,48 +8,47 @@
     <title>Palmarès - F1Hub</title>
 </head>
 
-<body id="top-p3">
+<body id="haut">
 
     <header>
-        <img src="./style/images/F1Mercedes-AMG.gif" alt="GIFF1">
+        <img src="./style/images/F1Mercedes-AMG.gif" alt="Voiture de Formule 1" class="banniere">
+        <img src="./style/images/favicon.png" alt="Logo F1Hub" class="logo">
         <h1>Bienvenue sur F1Hub</h1>
-        <img class="Logo" src="./style/images/favicon.png" alt="Logo F1Hub">
 
-        <!-- Envoie le texte saisi à la recherche Google via le paramètre q. -->
-        <form class="google-search" action="https://www.google.com/search" method="get" role="search">
-            <div class="google-search-bar">
-                <input type="search" name="q" placeholder="Recherche Google..." aria-label="Recherche Google" required>
-                <button type="submit" aria-label="Lancer la recherche Google"> 🔍 </button>
+        <form class="recherche-google" action="https://www.google.com/search" method="get">
+            <div class="recherche-barre">
+                <input type="search" name="q" placeholder="Recherche Google..." required>
+                <button type="submit" title="Lancer la recherche">🔍</button>
             </div>
         </form>
-        
+
         <nav>
             <ul>
-                <li><a href="index.html" class="BtnA">Accueil</a></li>
-                <li><a href="regles.html" class="BtnR">Règles</a></li>
-                <li><a href="palmares.html" class="BtnP" aria-current="page">Palmarès</a></li>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="regles.html">Règles</a></li>
+                <li><a href="palmares.html" class="actif">Palmarès</a></li>
             </ul>
         </nav>
     </header>
 
-    <img src="./style/images/Damier.png" alt="damier" class="damier">
+    <img src="./style/images/Damier.png" alt="Drapeau à damier" class="damier">
 
-    <!-- Regroupe les trois tableaux et leurs commandes de navigation. -->
-    <section class="palmares-section" aria-labelledby="palmares-title">
-        <h2 id="palmares-title">Palmarès des pilotes</h2>
+    <!-- Carrousel des 3 tableaux sans JavaScript (boutons radio cachés) -->
+    <section class="palmares-section">
+        <h2>Palmarès des pilotes</h2>
 
-        <div class="palmares-carousel">
-            <input class="palmares-slide-Btn" type="radio" name="palmares-slide" id="palmares-slide-1" aria-label="Afficher le tableau 1 sur 3" checked>
-            <input class="palmares-slide-Btn" type="radio" name="palmares-slide" id="palmares-slide-2" aria-label="Afficher le tableau 2 sur 3">
-            <input class="palmares-slide-Btn" type="radio" name="palmares-slide" id="palmares-slide-3" aria-label="Afficher le tableau 3 sur 3">
+        <div class="carrousel">
+            <input class="carrousel-radio" type="radio" name="slide" id="slide-1" checked>
+            <input class="carrousel-radio" type="radio" name="slide" id="slide-2">
+            <input class="carrousel-radio" type="radio" name="slide" id="slide-3">
 
-            <div class="palmares-slides">
-                <article class="palmares-slide palmares-slide--1">
-                    <div class="palmares-table-container">
-                        <table class="palmares-table">
+            <div class="carrousel-slides">
+                <!-- Tableau 1 : Classement Mondial -->
+                <article class="carrousel-slide slide-1">
+                    <div class="tableau-conteneur">
+                        <table class="tableau-f1">
                             <caption>Classement Mondial</caption>
                             <thead>
-                                <!-- Ligne d'en-tête : noms des sept colonnes. -->
                                 <tr>
                                     <th>Pilote</th>
                                     <th>Nationalité</th>
@@ -61,7 +60,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Statistiques de Lewis Hamilton. -->
                                 <tr>
                                     <td>Lewis Hamilton</td>
                                     <td>Royaume-Uni</td>
@@ -71,7 +69,6 @@
                                     <td>105</td>
                                     <td>209</td>
                                 </tr>
-                                <!-- Statistiques de Michael Schumacher. -->
                                 <tr>
                                     <td>Michael Schumacher</td>
                                     <td>Allemagne</td>
@@ -81,7 +78,6 @@
                                     <td>68</td>
                                     <td>155</td>
                                 </tr>
-                                <!-- Statistiques de Juan Manuel Fangio. -->
                                 <tr>
                                     <td>Juan Manuel Fangio</td>
                                     <td>Argentine</td>
@@ -91,7 +87,6 @@
                                     <td>29</td>
                                     <td>35</td>
                                 </tr>
-                                <!-- Statistiques de Max Verstappen. -->
                                 <tr>
                                     <td>Max Verstappen</td>
                                     <td>Pays-Bas</td>
@@ -101,7 +96,6 @@
                                     <td>50</td>
                                     <td>140</td>
                                 </tr>
-                                <!-- Statistiques de Sebastian Vettel. -->
                                 <tr>
                                     <td>Sebastian Vettel</td>
                                     <td>Allemagne</td>
@@ -111,7 +105,6 @@
                                     <td>57</td>
                                     <td>122</td>
                                 </tr>
-                                <!-- Statistiques d'Alain Prost. -->
                                 <tr>
                                     <td>Alain Prost</td>
                                     <td>France</td>
@@ -121,7 +114,6 @@
                                     <td>33</td>
                                     <td>106</td>
                                 </tr>
-                                <!-- Statistiques d'Ayrton Senna. -->
                                 <tr>
                                     <td>Ayrton Senna</td>
                                     <td>Brésil</td>
@@ -131,7 +123,6 @@
                                     <td>65</td>
                                     <td>80</td>
                                 </tr>
-                                <!-- Statistiques de Jackie Stewart. -->
                                 <tr>
                                     <td>Jackie Stewart</td>
                                     <td>Royaume-Uni</td>
@@ -141,7 +132,6 @@
                                     <td>17</td>
                                     <td>43</td>
                                 </tr>
-                                <!-- Statistiques de Niki Lauda. -->
                                 <tr>
                                     <td>Niki Lauda</td>
                                     <td>Autriche</td>
@@ -151,7 +141,6 @@
                                     <td>24</td>
                                     <td>54</td>
                                 </tr>
-                                <!-- Statistiques de Nelson Piquet. -->
                                 <tr>
                                     <td>Nelson Piquet</td>
                                     <td>Brésil</td>
@@ -166,12 +155,12 @@
                     </div>
                 </article>
 
-                <article class="palmares-slide palmares-slide--2">
-                    <div class="palmares-table-container">
-                        <table class="palmares-table">
+                <!-- Tableau 2 : Classement Français -->
+                <article class="carrousel-slide slide-2">
+                    <div class="tableau-conteneur">
+                        <table class="tableau-f1">
                             <caption>Classement Français</caption>
                             <thead>
-                                <!-- Ligne d'en-tête : noms des sept colonnes. -->
                                 <tr>
                                     <th>Pilote</th>
                                     <th>Nationalité</th>
@@ -183,7 +172,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Statistiques d'Isack Hadjar. -->
                                 <tr>
                                     <td>Isack Hadjar</td>
                                     <td>France</td>
@@ -193,7 +181,6 @@
                                     <td>0</td>
                                     <td>1</td>
                                 </tr>
-                                <!-- Statistiques de Pierre Gasly. -->
                                 <tr>
                                     <td>Pierre Gasly</td>
                                     <td>France</td>
@@ -203,7 +190,6 @@
                                     <td>0</td>
                                     <td>5</td>
                                 </tr>
-                                <!-- Statistiques d'Esteban Ocon. -->
                                 <tr>
                                     <td>Esteban Ocon</td>
                                     <td>France</td>
@@ -213,7 +199,6 @@
                                     <td>0</td>
                                     <td>4</td>
                                 </tr>
-                                <!-- Statistiques de Jules Bianchi. -->
                                 <tr>
                                     <td>Jules Bianchi</td>
                                     <td>France</td>
@@ -223,7 +208,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Statistiques de Jean-Éric Vergne. -->
                                 <tr>
                                     <td>Jean-Éric Vergne</td>
                                     <td>France</td>
@@ -233,7 +217,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Statistiques de Charles Pic. -->
                                 <tr>
                                     <td>Charles Pic</td>
                                     <td>France</td>
@@ -243,7 +226,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Statistiques de Romain Grosjean. -->
                                 <tr>
                                     <td>Romain Grosjean</td>
                                     <td>France</td>
@@ -253,7 +235,6 @@
                                     <td>0</td>
                                     <td>10</td>
                                 </tr>
-                                <!-- Statistiques d'Olivier Panis. -->
                                 <tr>
                                     <td>Olivier Panis</td>
                                     <td>France</td>
@@ -263,7 +244,6 @@
                                     <td>0</td>
                                     <td>5</td>
                                 </tr>
-                                <!-- Statistiques de Jean Alesi. -->
                                 <tr>
                                     <td>Jean Alesi</td>
                                     <td>France</td>
@@ -273,7 +253,6 @@
                                     <td>2</td>
                                     <td>32</td>
                                 </tr>
-                                <!-- Statistiques d'Alain Prost. -->
                                 <tr>
                                     <td>Alain Prost</td>
                                     <td>France</td>
@@ -283,7 +262,6 @@
                                     <td>33</td>
                                     <td>106</td>
                                 </tr>
-                                <!-- Statistiques de Patrick Tambay. -->
                                 <tr>
                                     <td>Patrick Tambay</td>
                                     <td>France</td>
@@ -293,7 +271,6 @@
                                     <td>5</td>
                                     <td>11</td>
                                 </tr>
-                                <!-- Statistiques de Jean-Pierre Jabouille. -->
                                 <tr>
                                     <td>Jean-Pierre Jabouille</td>
                                     <td>France</td>
@@ -303,7 +280,6 @@
                                     <td>6</td>
                                     <td>2</td>
                                 </tr>
-                                <!-- Statistiques de Patrick Depailler. -->
                                 <tr>
                                     <td>Patrick Depailler</td>
                                     <td>France</td>
@@ -313,7 +289,6 @@
                                     <td>1</td>
                                     <td>19</td>
                                 </tr>
-                                <!-- Statistiques de François Cevert. -->
                                 <tr>
                                     <td>François Cevert</td>
                                     <td>France</td>
@@ -323,7 +298,6 @@
                                     <td>0</td>
                                     <td>13</td>
                                 </tr>
-                                <!-- Statistiques de Jean-Pierre Beltoise. -->
                                 <tr>
                                     <td>Jean-Pierre Beltoise</td>
                                     <td>France</td>
@@ -338,12 +312,12 @@
                     </div>
                 </article>
 
-                <article class="palmares-slide palmares-slide--3">
-                    <div class="palmares-table-container">
-                        <table class="palmares-table">
+                <!-- Tableau 3 : Classement Féminin -->
+                <article class="carrousel-slide slide-3">
+                    <div class="tableau-conteneur">
+                        <table class="tableau-f1">
                             <caption>Classement Féminin</caption>
                             <thead>
-                                <!-- Colonnes adaptées aux différentes séries et aux résultats en F1. -->
                                 <tr>
                                     <th>Pilote</th>
                                     <th>Nationalité</th>
@@ -355,7 +329,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Résultats de Doriane Pin en F1 Academy. -->
                                 <tr>
                                     <td>Doriane Pin</td>
                                     <td>France</td>
@@ -365,7 +338,6 @@
                                     <td>8</td>
                                     <td>15</td>
                                 </tr>
-                                <!-- Résultats d'Abbi Pulling en F1 Academy. -->
                                 <tr>
                                     <td>Abbi Pulling</td>
                                     <td>Royaume-Uni</td>
@@ -375,7 +347,6 @@
                                     <td>9</td>
                                     <td>16</td>
                                 </tr>
-                                <!-- Résultats de Marta García en F1 Academy. -->
                                 <tr>
                                     <td>Marta García</td>
                                     <td>Espagne</td>
@@ -385,7 +356,6 @@
                                     <td>7</td>
                                     <td>12</td>
                                 </tr>
-                                <!-- Résultats de Jamie Chadwick en W Series. -->
                                 <tr>
                                     <td>Jamie Chadwick</td>
                                     <td>Royaume-Uni</td>
@@ -395,7 +365,6 @@
                                     <td>11</td>
                                     <td>18</td>
                                 </tr>
-                                <!-- Résultats de Giovanna Amati. -->
                                 <tr>
                                     <td>Giovanna Amati</td>
                                     <td>Italie</td>
@@ -405,7 +374,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Résultats de Desiré Wilson en dehors du championnat du monde. -->
                                 <tr>
                                     <td>Desiré Wilson</td>
                                     <td>Afrique du Sud</td>
@@ -415,7 +383,6 @@
                                     <td>1</td>
                                     <td>Non précisé</td>
                                 </tr>
-                                <!-- Résultats de Divina Galica. -->
                                 <tr>
                                     <td>Divina Galica</td>
                                     <td>Royaume-Uni</td>
@@ -425,7 +392,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Résultats de Lella Lombardi, seule femme à avoir marqué des points en F1. -->
                                 <tr>
                                     <td>Lella Lombardi</td>
                                     <td>Italie</td>
@@ -435,7 +401,6 @@
                                     <td>0</td>
                                     <td>0</td>
                                 </tr>
-                                <!-- Résultats de Maria Teresa de Filippis, première femme en F1. -->
                                 <tr>
                                     <td>Maria Teresa de Filippis</td>
                                     <td>Italie</td>
@@ -451,102 +416,105 @@
                 </article>
             </div>
 
-            <div class="palmares-controls" aria-label="Navigation entre les tableaux du palmarès">
-                <div class="palmares-arrows">
-                    <div class="palmares-arrow-pair">
-                        <label class="palmares-arrow" for="palmares-slide-3" aria-label="Tableau précédent"> < </label>
-                        <label class="palmares-arrow" for="palmares-slide-2" aria-label="Tableau suivant"> > </label>
+            <!-- Flèches et points de navigation -->
+            <div class="carrousel-controles">
+                <div class="carrousel-fleches">
+                    <div class="fleches-paire">
+                        <label class="carrousel-fleche" for="slide-3" title="Tableau précédent">&lt;</label>
+                        <label class="carrousel-fleche" for="slide-2" title="Tableau suivant">&gt;</label>
                     </div>
-                    <div class="palmares-arrow-pair">
-                        <label class="palmares-arrow" for="palmares-slide-1" aria-label="Tableau précédent"> < </label>
-                        <label class="palmares-arrow" for="palmares-slide-3" aria-label="Tableau suivant"> > </label>
+                    <div class="fleches-paire">
+                        <label class="carrousel-fleche" for="slide-1" title="Tableau précédent">&lt;</label>
+                        <label class="carrousel-fleche" for="slide-3" title="Tableau suivant">&gt;</label>
                     </div>
-                    <div class="palmares-arrow-pair">
-                        <label class="palmares-arrow" for="palmares-slide-2" aria-label="Tableau précédent"> < </label>
-                        <label class="palmares-arrow" for="palmares-slide-1" aria-label="Tableau suivant"> > </label>
+                    <div class="fleches-paire">
+                        <label class="carrousel-fleche" for="slide-2" title="Tableau précédent">&lt;</label>
+                        <label class="carrousel-fleche" for="slide-1" title="Tableau suivant">&gt;</label>
                     </div>
                 </div>
 
-                <div class="palmares-dots">
-                    <label class="palmares-dot" for="palmares-slide-1" aria-label="Afficher le tableau 1 sur 3"></label>
-                    <label class="palmares-dot" for="palmares-slide-2" aria-label="Afficher le tableau 2 sur 3"></label>
-                    <label class="palmares-dot" for="palmares-slide-3" aria-label="Afficher le tableau 3 sur 3"></label>
+                <div class="carrousel-points">
+                    <label class="carrousel-point" for="slide-1"></label>
+                    <label class="carrousel-point" for="slide-2"></label>
+                    <label class="carrousel-point" for="slide-3"></label>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="current-drivers-section" aria-labelledby="current-drivers-title">
-        <h2 id="current-drivers-title">Pilotes du moment (photo cliquable)</h2>
-        <div class="current-drivers-grid">
-            <figure class="current-driver-card">
-                <a class="current-driver-photo" id="photo-kimi" href="#zoom-kimi" aria-label="Agrandir la photo de Kimi Antonelli">
+    <!-- Pilotes du moment -->
+    <section class="pilotes-section">
+        <h2>Pilotes du moment (photo cliquable)</h2>
+        <div class="pilotes-grille">
+            <figure class="pilote-carte">
+                <a class="pilote-photo" id="photo-kimi" href="#zoom-kimi">
                     <img src="./style/images/KimiAntonelli.png" alt="Kimi Antonelli">
                 </a>
                 <figcaption>
                     Kimi Antonelli
-                    <a class="current-driver-wikipedia" href="https://fr.wikipedia.org/wiki/Andrea_Kimi_Antonelli" target="_blank" rel="noopener noreferrer">Voir sur Wikipédia</a>
+                    <a class="pilote-wiki" href="https://fr.wikipedia.org/wiki/Andrea_Kimi_Antonelli" target="_blank">Voir sur Wikipédia</a>
                 </figcaption>
                 <div class="popup" id="zoom-kimi">
-                    <a class="popup_fond" href="#photo-kimi" aria-label="Fermer l'image agrandie"></a>
+                    <a class="popup-fond" href="#photo-kimi"></a>
                     <img src="./style/images/KimiAntonelli.png" alt="Kimi Antonelli agrandi">
-                    <a class="popup_fermer" href="#photo-kimi" aria-label="Fermer">&times;</a>
+                    <a class="popup-fermer" href="#photo-kimi">&times;</a>
                 </div>
             </figure>
-            <figure class="current-driver-card">
-                <a class="current-driver-photo" id="photo-max" href="#zoom-max" aria-label="Agrandir la photo de Max Verstappen">
+
+            <figure class="pilote-carte">
+                <a class="pilote-photo" id="photo-max" href="#zoom-max">
                     <img src="./style/images/MaxVerstappen.jpg" alt="Max Verstappen">
                 </a>
                 <figcaption>
                     Max Verstappen
-                    <a class="current-driver-wikipedia" href="https://fr.wikipedia.org/wiki/Max_Verstappen" target="_blank" rel="noopener noreferrer">Voir sur Wikipédia</a>
+                    <a class="pilote-wiki" href="https://fr.wikipedia.org/wiki/Max_Verstappen" target="_blank">Voir sur Wikipédia</a>
                 </figcaption>
                 <div class="popup" id="zoom-max">
-                    <a class="popup_fond" href="#photo-max" aria-label="Fermer l'image agrandie"></a>
+                    <a class="popup-fond" href="#photo-max"></a>
                     <img src="./style/images/MaxVerstappen.jpg" alt="Max Verstappen agrandi">
-                    <a class="popup_fermer" href="#photo-max" aria-label="Fermer">&times;</a>
+                    <a class="popup-fermer" href="#photo-max">&times;</a>
                 </div>
             </figure>
-            <figure class="current-driver-card">
-                <a class="current-driver-photo" id="photo-lewis" href="#zoom-lewis" aria-label="Agrandir la photo de Lewis Hamilton">
+
+            <figure class="pilote-carte">
+                <a class="pilote-photo" id="photo-lewis" href="#zoom-lewis">
                     <img src="./style/images/LewisHamilton.png" alt="Lewis Hamilton">
                 </a>
                 <figcaption>
                     Lewis Hamilton
-                    <a class="current-driver-wikipedia" href="https://fr.wikipedia.org/wiki/Lewis_Hamilton" target="_blank" rel="noopener noreferrer">Voir sur Wikipédia</a>
+                    <a class="pilote-wiki" href="https://fr.wikipedia.org/wiki/Lewis_Hamilton" target="_blank">Voir sur Wikipédia</a>
                 </figcaption>
                 <div class="popup" id="zoom-lewis">
-                    <a class="popup_fond" href="#photo-lewis" aria-label="Fermer l'image agrandie"></a>
+                    <a class="popup-fond" href="#photo-lewis"></a>
                     <img src="./style/images/LewisHamilton.png" alt="Lewis Hamilton agrandi">
-                    <a class="popup_fermer" href="#photo-lewis" aria-label="Fermer">&times;</a>
+                    <a class="popup-fermer" href="#photo-lewis">&times;</a>
                 </div>
             </figure>
-            <figure class="current-driver-card">
-                <a class="current-driver-photo" id="photo-george" href="#zoom-george" aria-label="Agrandir la photo de George Russell">
+
+            <figure class="pilote-carte">
+                <a class="pilote-photo" id="photo-george" href="#zoom-george">
                     <img src="./style/images/GeorgeRussell.png" alt="George Russell">
                 </a>
                 <figcaption>
                     George Russell
-                    <a class="current-driver-wikipedia" href="https://fr.wikipedia.org/wiki/George_Russell_(pilote_automobile)" target="_blank" rel="noopener noreferrer">Voir sur Wikipédia</a>
+                    <a class="pilote-wiki" href="https://fr.wikipedia.org/wiki/George_Russell_(pilote_automobile)" target="_blank">Voir sur Wikipédia</a>
                 </figcaption>
                 <div class="popup" id="zoom-george">
-                    <a class="popup_fond" href="#photo-george" aria-label="Fermer l'image agrandie"></a>
+                    <a class="popup-fond" href="#photo-george"></a>
                     <img src="./style/images/GeorgeRussell.png" alt="George Russell agrandi">
-                    <a class="popup_fermer" href="#photo-george" aria-label="Fermer">&times;</a>
+                    <a class="popup-fermer" href="#photo-george">&times;</a>
                 </div>
             </figure>
         </div>
     </section>
 
-
-    <!-- Navigation secondaire et lien de retour en haut de page. -->
     <footer>
-        <div class="footer_main">
-            <div class="footer_brand">
-                <a class="footer_logo" href="index.html">F1Hub</a>
+        <div class="footer-contenu">
+            <div class="footer-marque">
+                <a class="footer-logo" href="index.html">F1Hub</a>
                 <p>Votre espace pour découvrir la Formule 1 : son histoire, ses règles et ses champions.</p>
             </div>
-            <nav class="footer_nav" aria-label="Navigation de pied de page">
+            <nav class="footer-nav">
                 <h2>Navigation</h2>
                 <ul>
                     <li><a href="index.html">Accueil</a></li>
@@ -555,9 +523,9 @@
                 </ul>
             </nav>
         </div>
-        <div class="footer_bottom">
+        <div class="footer-bas">
             <p>&copy; 2026 F1Hub. Tous droits réservés.</p>
-            <a href="#top-p3">Retour en haut ↑</a>
+            <a href="#haut">Retour en haut ↑</a>
         </div>
     </footer>
 
